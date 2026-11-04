@@ -119,6 +119,11 @@ stage deploy/helm/mcp-re-proxy/Chart.yaml "s/^appVersion: \"${OLD//./\\.}\"\$/ap
 #    claims to be the new one, and every file still validates.
 stage deploy/helm/mcp-re-proxy/values.yaml "s/^([[:space:]]*tag:[[:space:]]*)\"${OLD//./\\.}\"\$/\\1\"$NEW\"/"
 
+# 6. The Compose reference's example tag, written as `MCP_RE_VERSION=<version>` and so
+#    invisible to the image-reference pattern. An operator copies `env.example` to `.env`;
+#    left behind, it starts the previous release's image under the new one's instructions.
+stage deploy/compose/env.example "s/^MCP_RE_VERSION=${OLD//./\\.}\$/MCP_RE_VERSION=$NEW/"
+
 mapfile -t changed < <(printf '%s\n' "${changed[@]}" | awk '!seen[$0]++')
 printf '\n%s file(s) %s:\n' "${#changed[@]}" "$([[ $DRY -eq 1 ]] && echo 'would change' || echo 'changed')"
 printf '  %s\n' "${changed[@]}"
