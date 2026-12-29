@@ -1041,11 +1041,13 @@ insertion_parent = "mcp-re-proxy/src/lib.rs"
 marker = "STRUCTURAL-PROBE-SITE"
 error_code = "E0308"
 note = """
-THE BYPASS R12-626 NAMED, written the way the call site was before the ruling: every other
-argument supplied, the configuration passed where the authorization is required. `E0308`
-because the refusal is a TYPE mismatch at that argument — which is also what makes this the
-falsifier. Remove the witness requirement and this construction is exactly the old, legal
-call, so the lane reports FAIL with the invariant named.
+THE BYPASS R12-626 NAMED, written against `serve_fleet`'s current parameters: the proxy and
+the `FleetServing` inputs supplied, the bare configuration passed where the authorization is
+required. `E0308` because the refusal is a TYPE mismatch at that argument — which is also
+what makes this the falsifier. Take a plain `FleetConfig` there instead of the witness and
+this construction is a legal call, so the lane reports FAIL with the invariant named. The
+argument count has to track the signature: a wrong count is refused as `E0061`, which says
+nothing about the witness.
 """
 construction = """
 // ADR-MCPRE-068 structural probe S30. Injected into a scratch copy by verify-structural;
@@ -1057,7 +1059,7 @@ pub(crate) fn hostile(
     proxy: Arc<crate::HttpProfileProxy>,
     fleet: crate::async_fleet::FleetConfig,
 ) -> Result<(), String> {
-    crate::app::serve_fleet(proxy, todo!(), todo!(), fleet, todo!()) // STRUCTURAL-PROBE-SITE
+    crate::app::serve_fleet(proxy, todo!(), fleet) // STRUCTURAL-PROBE-SITE
 }
 """
 [probe.producer_paths]
