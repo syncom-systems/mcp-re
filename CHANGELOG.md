@@ -12,6 +12,58 @@ or wire-format compatibility while the design lines from
 
 ## [Unreleased]
 
+## [0.20.0] — 2026-12-30
+
+Installable releases: Homebrew on Apple Silicon macOS, a Linux x86-64 archive and an OCI
+image on GHCR, each verified after publication by a signed call through the released
+artifacts. Under `--audit-commitment required` the signing window now covers the outcome
+commitment's wait. `--target-uri` is a validated value, and a target that is not an
+`http`/`https` URI with a host is refused at startup. Two limits are unchanged and stated:
+retention completion is outside the signing-window check (ADR-MCPRE-070 §14 item 11), and
+delegated-key lifecycle audit lines do not pass through the audit sink (#1208).
+
+### Changed — `--target-uri` is validated at startup (BREAKING for an invalid target)
+
+The configured target is a `RequestTarget` value, and its constructor refuses an empty or
+scheme-less target, any scheme but `http`/`https`, an empty host, a port that is not a TCP
+port number, userinfo (redacted in the refusal: the target is signed and audited), a
+fragment, and whitespace, control or non-ASCII characters. Before, only an empty or
+scheme-less target was refused, and an embedder calling `ServerOptions::new` got an empty
+target that switched off the arrival-path check (#1243); `ServerOptions::new` now requires
+a target. A deployment whose target is one of the newly refused forms no longer starts.
+
+### Changed — outbound HTTP uses ureq 3
+
+OCSP, the AWS STS and KMS clients, the GCP KMS client and the transparency auditor's
+registration exchange move from ureq 2 to ureq 3. ureq
+is still built without a TLS feature: https goes only through the proxy's own rustls
+connector over the public Web PKI roots. Redirects stay disabled, no environment proxy is
+consulted, and every body cap and timeout is unchanged.
+
+### Fixed — serving shards are pinned inside the process's allowed CPUs
+
+Shard *i* is pinned to the *i*-th CPU of the process's affinity mask, read once before any
+shard starts, instead of to the absolute CPU `i % online_cpus`. Under a `taskset` mask shards
+were pinned outside it; under a cgroup cpuset a shard outside the set floated unpinned. When
+the mask cannot be read nothing is pinned. Pinning is best-effort and Linux-only.
+
+### Security — patched and current dependencies
+
+`serde_json`, `url` and `curve25519-dalek` move to releases that clear RUSTSEC-2026-0592,
+-0620, -0649, -0650 and -0659. The yanked `ecdsa` 0.17.0, `pin-project-lite` 0.2.17 and
+`serde` 1.0.229 family are replaced; `elliptic-curve` and `form_urlencoded` moved with them.
+
+The proxy's TLS, runtime and outbound stack moves to rustls 0.23.47, rustls-pki-types 1.16.0,
+webpki-roots 1.0.12, tokio 1.55.1, hyper 1.13.1, ureq 3.6.0 and redis 1.8.6. rustls 0.23.47
+checks record alignment at the end of TLS 1.3 early data. rustls is held there: 0.23.48
+deprecates the *ring* provider this build uses and reorders the default key-exchange groups.
+ureq is still built without a TLS feature.
+
+Development and optional dependencies of the SDKs and the demo clear six GitHub advisories:
+vite 8.4.6 (GHSA-p4f5-76q4-ffq7), cross-spawn 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f,
+GHSA-m6qr-m48x-3xhh) and opentelemetry-api 1.46.2 (GHSA-mf5v-w3w3-f6cg). None is part of the
+proxy or client binaries, and neither SDK version moves.
+
 ### Changed — the signing window covers the outcome commitment's wait
 
 Under `--audit-commitment required`, the pre-dispatch signing-window check now covers the
@@ -43,6 +95,7 @@ predates the flag. The documentation no longer instructs a Cargo invocation in t
 the one-page overview or the dogfood runbook, and `no_cargo_execution_gate.py` now reads every
 top-level document under `docs/` and every `deploy/**/README.md`; the README names
 `mcp_re_proxy_deploy_bin` as the binary the release carries.
+
 ### Added — a signed call is part of distribution verification
 
 `distribute.yml` now runs `scripts/release_artifact_e2e.py` against the published artifacts: the
