@@ -54,7 +54,7 @@ the mask cannot be read nothing is pinned. Pinning is best-effort and Linux-only
 `serde` 1.0.229 family are replaced; `elliptic-curve` and `form_urlencoded` moved with them.
 
 The proxy's TLS, runtime and outbound stack moves to rustls 0.23.47, rustls-pki-types 1.16.0,
-webpki-roots 1.0.12, tokio 1.55.1, hyper 1.13.1, ureq 3.6.0 and redis 1.8.6. rustls 0.23.47
+webpki-roots 1.0.12, tokio 1.55.1, hyper 1.13.1, ureq 3.6.1 and redis 1.8.6. rustls 0.23.47
 checks record alignment at the end of TLS 1.3 early data. rustls is held there: 0.23.48
 deprecates the *ring* provider this build uses and reorders the default key-exchange groups.
 ureq is still built without a TLS feature.
