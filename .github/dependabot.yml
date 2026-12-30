@@ -109,26 +109,32 @@ updates:
       npm-minor-patch:
         update-types: ["minor", "patch"]
 
-  # Python. Both manifests are `pip`, not `uv`: sdk/python/uv.lock is gitignored
-  # (sdk/python/.gitignore) and has never been committed, so Dependabot cannot see a
-  # lockfile there — what it can read is the PEP 621 pyproject, whose dev/test extras
-  # are the whole Python dependency surface (the published wheel has no hard runtime
-  # deps, `dependencies = []`).
-  #
   # mcp-re-conformance/tools carries the exactly-pinned `cryptography` that the RFC 9421
   # cross-verification no-merge gate depends on for an Ed25519 implementation independent
   # of ed25519-dalek. Alerts already reach that file; without it listed here nothing
   # opens the PR that bumps the pin, which is the one place a stale pin is load-bearing.
   # An exact pin is updated in place, so the gate stays deterministic.
   - package-ecosystem: "pip"
-    directories:
-      - "/sdk/python"
-      - "/mcp-re-conformance/tools"
+    directory: "/mcp-re-conformance/tools"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 3
     groups:
       pip-minor-patch:
+        update-types: ["minor", "patch"]
+
+  # Python SDK. `sdk/python/uv.lock` is tracked and is what the SDK's tests resolve from, so
+  # the ecosystem is `uv`: `pip` reads only the PEP 621 pyproject and never proposes a bump
+  # to a package the lock pins transitively (the `mcp` extra's own dependencies). The
+  # published wheel has no hard runtime deps (`dependencies = []`); the dev and `mcp`
+  # extras are the whole Python dependency surface.
+  - package-ecosystem: "uv"
+    directory: "/sdk/python"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      uv-minor-patch:
         update-types: ["minor", "patch"]
     # The `mcp` major cap is GONE: both SDKs and the inner backend are on MCP 2.0.
     #
