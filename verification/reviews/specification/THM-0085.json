@@ -12,7 +12,7 @@
     "theorem_id": "THM-0085",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read proxy.refusal_audit_emission. The receipt module (receipt/mod.rs and audit_event.rs: the two emitters rejection and response_rejection, the typed projections cause.core_verdict() and cause.authorization_facet, record_to before the signed_rejection mint, and the pub(super) mint) has no diff since the last review. In http_profile_serve/mod.rs the refusal funnel is unchanged in shape: refuse still passes the Refusal and a derived disposition to responses.refuse, and disposition now takes the exchange progress by mutable reference and enters the terminal through p.refuse() (#1209) before matching retry_semantics(). The accepted-reply assembly (reply_assembly/accepted.rs) used to call response_rejection directly and now reaches the same emitter through refuse_accepted, which calls responses.refuse with RefusalPoint::Response; so the direct emitter routes the test counts fell from five to four (EMITTER_ROUTES), the rest of the test is unchanged, and the one route that left still passes through an emitter that records before it mints. This is other merged work (#1256), not part of the Code Health refactor. The claim, scope and premises are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read proxy.refusal_audit_emission: every file of this unit that differs from that record's commit, as a diff against it. tests/integration/continuation_installation_test.rs: the source-inventory rule now requires the single with_continuation_store attachment to sit inside the install_capability call naming Seam::MrtrContinuationStore, and its tamper checks prove the rule fails for another seam's name and for a different installer. No production source of the supporting unit changed; only the test source named above did. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {},
@@ -33,7 +33,7 @@
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:ac2abbd6ef9e9c31c26e8083592b60f5bccfaa0b85fbc6bd4ee9ba99e4a42f35",
         "test_selection": "sha256:d6795f43ff343440f7327421455ecd0a7693d6085bc3a6c2055e6dcb393d8684",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:dd16b9d20078768afae8aa1853774d8c1c1f0b63d8f39fd7666a6592a39dcfd3"
       }
@@ -47,8 +47,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:5da202da6360bc98d41a02a2f95cecfb34f3bf5cfeb41f48f741a88f0cd74049",
+  "review_digest": "sha256:dcd729c453abeb850204f40e3fcbc6f1f9c2c043548c91a9febc33a37093964e",
   "reviewed_fingerprint": "sha256:f39497f8ded64f01ddd3473783578ac80f0419bc6d4c875ae833319bdda0005f",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0085"
 }

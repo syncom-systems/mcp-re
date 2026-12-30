@@ -7,7 +7,7 @@
     "theorem_id": "THM-0063",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read http_profile.delegated_signing_custody, proxy.delegated_signing_credential and proxy.response_signing. custody/signing_window.rs and window_emission.rs, which hold SigningWindow and its private expires, are unchanged. custody/active_key/mod.rs moved the four credential attestation checks into attestation.rs (holds_the_key, names_the_identity, echoes_the_request, window_is_admissible) in the same order with the same single DelegationCredentialInvalid refusal; window_is_admissible states the three old window conditions and the activation condition as nbf < exp, nbf <= requested.nbf, exp <= requested.exp and exp > requested.nbf, the exact negations of the old refusals. IssuanceRequest groups the arguments. The custody tests share setup helpers with the same operands. The owner signature at the claim's current text, owner-signature:thm-0063-step-7-round-5, still backs the claim text. The claim, premises and dependencies are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor, and every tested symbol the unit names still names a test function.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read http_profile.delegated_signing_custody, proxy.delegated_signing_credential: every file of these units that differs from that record's commit, as a diff against it. custody/active_key/mod.rs: serves_at(now) is `now < exp`, the one place the exclusive-expiry comparison is written. custody/delegated_signer.rs: created() and expires() become response_signature(), carrying the credential's delegated_kid and the window's two instants. custody/mod.rs: every `now < exp` test goes through serves_at; ensure_active is ensure_live discarding the key; issue_if returns the live key or FailClosedIssuance on the same condition; the signing path signs with the key ensure_live returned instead of re-reading `active`. tests/delegation_e2e_test/signing.rs: three forgery helpers pass a ResponseSignature; no assertion changed. signing_plane/mint_successor.rs: the failure count, time to expiry and backoff come from FailedAttempt::record, and the halt-or-continue step from FailedAttempt::wait. signing_plane/rotation.rs: declares and re-exports the failed_attempt module. signing_plane/rotation/failed_attempt.rs (new): record counts the failure once, reads seconds to expiry and computes rotation_backoff from the two, as the three call sites did; wait returns None on a halt and the count otherwise. signing_plane/trust_epoch_advance.rs: the three failure arms use FailedAttempt; each still warns, backs off and retries with the same count, and none advances the epoch. Registry: mutation_probes and test_selection moved because test and probe selectors were repointed to the modules the code moved to and tests for the new owners were added; none was removed. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {
@@ -24,14 +24,14 @@
         "governing_boundaries": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "lean_theorems": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "measurements": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-        "mutation_probes": "sha256:a92481b6c217f3c51b4dd384b0e63605e1cf89866a7de46b42cf48cc6402a0c0",
+        "mutation_probes": "sha256:6c32521a4053dd5e5dbd4b0cc9875292912c0f5eb2cd9587e35af84e3147a6a8",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:27114e8ca84078bfad704fb18da1701ac124c94989da56dfa79976d8339dc50d",
+        "source_inputs": "sha256:2571c423c31c246caba0de7aff6935e3fb433e7c76de171e33c64a9c50fc5f56",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:d2b9e9e63a1a75a138754207a70ffd6461fbdea0f1861594b0bf94d2f2913d07",
-        "test_selection": "sha256:6d372892c37649db387513ddf6f4dac459edf3f31bc8eea8031552bfffcd44de",
-        "test_sources": "sha256:4b201a024060468c9946d9d5204f7697aa95aa458531ab8c2be160b6189bbdfe",
+        "test_selection": "sha256:93abb51172033f6df6853567ebe7ca3b8645b632b6a011b57e3bd9d924fb9d94",
+        "test_sources": "sha256:32b27fe776ce1d012d6079af09f17ec0cfc2e6a461a82f1dd982f736316a49c1",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:d720d33af37019f0b4c6d961d8862bf1e4ab61178ae223867bedca50c31e3ee9"
       },
@@ -47,10 +47,10 @@
         "mutation_probes": "sha256:f4d08f7a3bfc25bb51c5543b878925c53efeca1d56c759f8a7551c69eebe364b",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:d49c905efe240541777a1a3b47e4fe318c1d8c83ec620acc81352f79a29f10bd",
+        "source_inputs": "sha256:3f318131b9df3980beb2c14884cfc0a7eb1d6490a78a404fea62f396cde8bd3b",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:c9935a952d51f9dac5b847ca5d4340b67e087846cede57132904c16cacae8516",
-        "test_selection": "sha256:cfc12bfe3c8f48d3220d2b58eb1a6763f920a211ed764468c365c257bcd9323f",
+        "test_selection": "sha256:4ad0bc65de0a6b78a6ed5f38091a818e55ff2f0a25ff4c8e2791cd6523e4fbd8",
         "test_sources": "sha256:6303eeed566fa034be06059a89558bad73c9a1a0fe742a69e9e5424245f2f609",
         "trusted_assumptions": "sha256:85d3927b433937a847ab13926d9b24d483cf7997690e693d5d45ff63c0d95bb5",
         "unit_id": "sha256:599237ee9ef9e7732f5aae703296c209118f40559e1f4751c0a814d072b70aca"
@@ -80,8 +80,8 @@
     "theorem_dependencies": {},
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:320fff047982fdc3c847efc0f6bba9aab2175fc0a0411071c99752e7c696d652",
+  "review_digest": "sha256:eea09c1d59636a6db0695984499b6cf08d3febb46412d4258d2aaa845bdb1351",
   "reviewed_fingerprint": "sha256:8871ed21a3b398b625c1c4b3f8674e8f0d93e34a2f56929456b3d43f87e126e7",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0063"
 }

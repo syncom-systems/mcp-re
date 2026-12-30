@@ -30,7 +30,7 @@
     "theorem_id": "THM-0077",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read the fifteen units whose inputs moved: proxy.audit_posture, connection_bounds, delegated_signing_configuration_state, fleet_topology_provenance, in_flight_limit_basis, legality_boundary_totality, server_identity_facts, serving_capability_posture, signing_plane_epoch_read_refusal, startup_plan_legality, startup_plan_pool_ceiling, startup_plan_provenance, transport_binding_and_crl_state, trust_composition_root and unestablishable_capability_refusal. This refactor's changes are moves and helper extraction: app.rs became app/{boot,planes,transport,capabilities,...}.rs; startup_plan.rs became startup_plan/{mod,trust_epoch_plan,signing_plan,...}.rs; the pool-ceiling and connection-bound readers import ServerLimits from deployment_request; delegated_signing and server_identity tests gained assertion helpers. Other merged work changed what these units read, and I read it against the claim: the channel-establishment plan and the response authority are sealed values (#1249, #1251), and response_authority_plans derives the issuer kid and epoch once and hands the same ResponseAuthority whole to the trust plan and the signing plan; the request target became a RequestTarget owner (#1253), whose constructor refuses an empty, non-absolute or userinfo-bearing target, replacing the old target_uri_violation clause and its three tests with three unconstructibility tests; the admission enforcer and record verifier take one skew decision (#1250), with the same budget values; async_fleet CPU pinning moved to cpu_placement.rs (#1196) and does not touch topology resolution; and composition_raw_read_test now scans every source file that reads config(), requires app/boot.rs, planes.rs, transport.rs and the two plan files to be among them, and carries more matcher regression cases, while ORDINARY stays the same eight fields. Of the cited tests, all compare equal with the old ones once indentation is ignored except the helper-extracted ones, which I diffed: the app_startup_characterization and config_legality tests keep every refused configuration (zero ttl, absent epoch, overlap at ttl, zero reload cadence, attested-ingress, lb-assertion, unaccepted authz, absent inner server, empty seed, replay columns, empty required values, out-of-range numerics, empty responder) and the not-at-the-boundary controls, through run_refusal and assert_at_boundary that check the same wrapper text and flag names; the server-identity tests still refuse each missing, blank and padded coordinate by flag name. The claim, scope and premises are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read proxy.audit_posture, proxy.delegated_signing_configuration_state, proxy.legality_boundary_totality, proxy.serving_capability_posture, proxy.transport_binding_and_crl_state, proxy.trust_composition_root, proxy.unestablishable_capability_refusal: every file of these units that differs from that record's commit, as a diff against it. app/capabilities.rs: the five optional capabilities (audit record, evidence retention, verified-context carrier, continuation store, admission currency) are each installed through install_capability with the seam and attachment they had inline; refusals still propagate before any attachment. tests/integration/continuation_installation_test.rs: the source-inventory rule now requires the single with_continuation_store attachment to sit inside the install_capability call naming Seam::MrtrContinuationStore, and its tamper checks prove the rule fails for another seam's name and for a different installer. serving_capabilities.rs: module documentation only. app/boot.rs: install_capability consumes one Established, attaches the artifact exactly when there is one, then declares the named seam with that value's state. Registry: test_selection moved because test and probe selectors were repointed to the modules the code moved to and tests for the new owners were added; none was removed. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {
@@ -51,11 +51,11 @@
         "mutation_probes": "sha256:b0c95de1974ace504bd0f272f25626f53aef9ff96a4dd08169d555276285e640",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:691eac37719da9276021938ef4fcc1b057022e51d92962f32469f20482fe4c22",
+        "source_inputs": "sha256:537da3792adb777570a767a7df2e45ceef448e59f2268a4761bbbd0536459078",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:0ccb62b229e3b1872b3064717150c7f1608968db3c91784589a5a3fe0082348f",
         "test_selection": "sha256:bd319493d3673222dafff45ff25bb72a68476f230649a77c94a3a5325acc2a24",
-        "test_sources": "sha256:a28dcf1241cb50d878b0654db5543d64bb340b777b032fe8b53eda8d8617ba9f",
+        "test_sources": "sha256:c75074764bb2b7d7101cdc9b1c4dde86aee97a1f02c1f105f6954fc01558a837",
         "trusted_assumptions": "sha256:88f4f91aeef8e86339d9ba8d38a4fe3fd4f30ce03f8b50749640944d00606780",
         "unit_id": "sha256:c4da5e193db752491edfd2e73e5ed1a0336299af79537e76d043b7789cfd3fe2"
       },
@@ -155,7 +155,7 @@
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:4ecb62c54245d1d0c2b0efad4acf49504ea2b480c98f68c0c7aaca602c8a06c0",
         "test_selection": "sha256:c4c9c57149cec055d78e1c5c941cf88c49ce3adc2663e657fd221a5462157752",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:0cfc155b0b275bfb32b93de561e4a06536a833a3a37f48a7ab9084474bf9fd9a"
       },
@@ -275,7 +275,7 @@
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:4eeac7efe7d833ba5d95991876474e81b227c7fe97d8f0c2e8f0f70b5bc20f21",
         "test_selection": "sha256:478124784b1a3df0eb9553c48a5e766facca261d62f66263499517e52fb48b2e",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:3c820383b1f42c8b63eea340a29ec4d631b7e901156875f6e40e6b2bd6e90f6a"
       },
@@ -351,7 +351,7 @@
         "mutation_probes": "sha256:71d8b27ce0db38bd67bdbe964d33b23c7adbc1c86507fc5dc3b95cdf0e0652bb",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:df587a536789dcfc94968df92e3f58f30ee92a9e1054d76fba2f3b7911b84208",
+        "source_inputs": "sha256:3a62a144dd7137b7a3e9b0a4ba64017f9242953e84a76cfe0328258e9bdb06b9",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:642f2eb96562213acbf40dff9cd8e5c952d1f04409c44e30a058a1b396c5011a",
         "test_selection": "sha256:2e5e4da82eca4ec62c44c22cc5ad9b73207814a62b7b17b4aa6a08b76dd447a9",
@@ -455,7 +455,7 @@
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:574a279a6b82bda9894bd50462023ac0e97067f8959db07f622089b5b20d6290",
         "test_selection": "sha256:ebfd719bc0de30ed686f123ef6404838092943101316c8571ca515b7967eda91",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:f5253e97107cbdf3e4fe8aed75a136c5f5a02cf29df540de5f7b889d598a3379"
       },
@@ -471,11 +471,11 @@
         "mutation_probes": "sha256:8684208c3ddcd0a9f299100687bbf7e573769c637e4b233e44ebae35b331d840",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:4ff7031d8605ed153548777dab9de5f2ebce233fbf49ef704fc2a50e30051b81",
+        "source_inputs": "sha256:1e16f4813e8e76e4b7f48b134cc0a9d3d538d9c401fad407a71ab8917a5bf456",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:d3243d6491406d39d1b82b66cdeba29e7685f1323058a271ac6f3ce09116e812",
         "test_selection": "sha256:e2eff81152b379bd583ee4201b8b9f56f349d03047f5df8731ea465221635be9",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:620d1da484db63f679350c904185d2b5431e075781ecda92b3b1b0f9665a617e"
       },
@@ -491,11 +491,11 @@
         "mutation_probes": "sha256:967b01715bef6a046e23986eb39b2441240e8f392b525cee0138b217fbe0fa74",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:d38b6ad58290adcedd6770a9c1c5bbab9125549bb93308b51f8c003c5ed08fdc",
+        "source_inputs": "sha256:3adc727c6f9489291f14ff15f94163110d4e15ad04c99f00f3e5b866a081cb77",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:00b1ad770b8aa2872f24c72c946f216cd99a77a13e766ecf69d18bc5bab71dcb",
-        "test_selection": "sha256:44d6cac110ae2a5b0cea513154e8eb225c15b376c308d1d4b497a1bb1b28dca1",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_selection": "sha256:e0eea2947bacba85b6653e9d23fe5fa8eeeb395f36e6b436954c6b357e83bba2",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:c815017369621786c0f0f455e0f5203f00b2be4d78e3cba6551a3ccfdbf4324b"
       }
@@ -527,8 +527,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:e58b6cb22aa21e942ed3208f2413a20629b62ff60b64356a5cdf21bd993689bd",
+  "review_digest": "sha256:809a75aa95990278bf64544e7e586be8f88e143fc3bed3b77c51e66a64b18341",
   "reviewed_fingerprint": "sha256:9412e9593b1981a0f89dba3de90cd81583948d38b5775185d3de2b7ce289316f",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0077"
 }

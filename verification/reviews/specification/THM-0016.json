@@ -10,7 +10,7 @@
     "theorem_id": "THM-0016",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read http_profile.bound_response_seam_result and http_profile.freshness_window. In the floor verifier: verify_under takes SignatureOver (base, sig) and passes the same two values to verify_ed25519_with; floor_bound_response and full_bound_response take a BoundExchange (response, request) that is destructured at once and pass-through to the same checks in the same order; sf_dictionary.rs shares one top-level split (QuoteScan) between split_dictionary and split_parameters with the same quote, escape, separator and trim rules, and member_value delegates its per-member refusals (empty member, neighbour label, label without a value) to labelled_value in the same order; signature_parameters.rs splits check_tail_spelling's refusals into has_empty_segment and has_space_outside_quotes behind the same single error. sigbase.rs resolves a covered component through one Origin (request for `;req`, else the message; a `;req` without a request is missing), derived_value and field_value: the same table of derived components, the same exactly-once field lookup with only SP/HTAB trimmed, the same MissingCoveredComponent for every absence, and signature_base still resolves the components before it serializes the parameters. block.rs became block/{actor,audience,continuation,request,response}.rs with the module tree and re-exports kept in block.rs. The 31 tests moved with their types and keep their names (31 before, 31 after). Production code moved as written except two spellings: HttpContinuation::verify's three-way `||` disjunction became three sequential ifs that check the previous-request handle, the response handle and the request-state digest in that order and return the same ContinuationBindingFailed, and rustfmt reflowed one refusal. ArtifactBinding and its vocabulary files are untouched. The request signers take one RequestSignature {key_id, created, expires, nonce} in place of four loose arguments; every test call maps the same values to the same fields. Tests that changed are mechanical (RequestSignature fields) or move an assertion into a helper with the same expectation. The claim, premises and the THM-0021 dependency are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor, and every tested symbol the unit names still names a test function.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-07, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read http_profile.bound_response_seam_result, http_profile.freshness_window: every file of these units that differs from that record's commit, as a diff against it. digest.rs: gains the RFC 8941 byte-sequence codec (standard base64 with padding; a decode failure is InvalidSignature) moved verbatim from sign.rs. verify/floor/signature.rs: one import path follows the codec's move; no logic changed. tests/proof_path_test.rs: two call sites pass a ResponseSignature; no assertion changed. bodyless/mod.rs: the private params_for is replaced by the shared profile_params and by signer.response_signature().params(), stating the same parameters. bodyless/pre_052_fixtures.rs: the negative-test fixture calls profile_params. custody/active_key/mod.rs: serves_at(now) is `now < exp`, the one place the exclusive-expiry comparison is written. custody/delegated_signer.rs: created() and expires() become response_signature(), carrying the credential's delegated_kid and the window's two instants. custody/mod.rs: every `now < exp` test goes through serves_at; ensure_active is ensure_live discarding the key; issue_if returns the live key or FailClosedIssuance on the same condition; the signing path signs with the key ensure_live returned instead of re-reading `active`. dispatch.rs: prepare_http_dispatch asks the verified request for its replay key instead of assembling it. lib.rs: re-exports ResponseSignature. rejection/pre_052_direct_root.rs: the negative-test fixtures pass a ResponseSignature. sign.rs: both response signers take one ResponseSignature (key id, created, expires) in place of three loose arguments and call seal_response_body, response_components and params from sign/recipe.rs; the delegated emitters pass signer.response_signature(). sign/recipe.rs (new): profile_params states the same six RFC 9421 parameters (alg and tag from the profile, nonce only for a request); response_components lists the response's own components and then, only when bound, the request's under ;req, in the order the two signers listed them; seal_response_body refuses a declared content coding before it writes Content-Digest, as before. sign/request.rs: RequestSignature::params delegates to profile_params with the same four values. verified_request/mod.rs: VerifiedMcpRequest::replay_key builds the same five-field key (profile id, signature label, actor id, audience hash, nonce) from the same fields dispatch read, with a Verus postcondition over the four string fields. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {
@@ -37,11 +37,11 @@
         "mutation_probes": "sha256:013815eedbf351511344bac189406d9d49ff96fc96889c4c45776e1f9ededa42",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:6a0a028faa0419357bfa721cc583be62cf3cc1e5d9ed8c2410a59cec14cbb0fa",
+        "source_inputs": "sha256:3c9d6ef8a29421fb7879178521bf3a2d071b63c202fa0c47bf9adb63e2ff5ade",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:21270ae3b44b408253272ac3ddfbac11b759bb8164a09ca2f2b3be1ac14a6dec",
         "test_selection": "sha256:25da4f8b71dbdd28fd5560236fdbd887565e298eb543f5bf4ced360e2d35e217",
-        "test_sources": "sha256:ef778e08458b1cb4b94869088fd1572596d9cb70b9d3da7d1f8ffefcc02616a4",
+        "test_sources": "sha256:08943a5318064388c00fc6568c7e5b746b7edc70c70683a369b0f97b1418daa9",
         "trusted_assumptions": "sha256:aa330ae7ca3bcf70147348592afc1a98c37a1a8a7203d7a33347f429d3fa92eb",
         "unit_id": "sha256:1c47dd70caf82f98d14aef05c5546961dce996026d6b887b4f9c472f46e9d3c3"
       },
@@ -57,11 +57,11 @@
         "mutation_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proof_dependencies": "sha256:ce0dda53c608ee600d08cbe131a491287daa1f5d4079f1ed0f577a218d8986b6",
         "proved_symbols": "sha256:98e5956ea173dcd4367072380496bf6b58081393b12eef4ff63975fdf553e1f1",
-        "source_inputs": "sha256:f00b1f209248e9082c4a6cbe5ab87b5bc84495381c2e6b07ee138ffdffcdb27c",
+        "source_inputs": "sha256:a773cbc5f2ec03c426999f92dd3886c0c26390ec07de2b84803491bf12cb97af",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:d4988f9eac4bc5b246791a703f9b280c64e6dc1fd5d27bc3754408d7ce46b1d2",
         "test_selection": "sha256:9a2e7291fde76027038de75c7d738e5403ce5cd51b0295b05cfb2f144f757257",
-        "test_sources": "sha256:ef778e08458b1cb4b94869088fd1572596d9cb70b9d3da7d1f8ffefcc02616a4",
+        "test_sources": "sha256:08943a5318064388c00fc6568c7e5b746b7edc70c70683a369b0f97b1418daa9",
         "trusted_assumptions": "sha256:f70a8ab25da620fee3559f3dee297c60b84fe5ccfcde789d286b52eb7b74c16b",
         "unit_id": "sha256:105e79af07c52974c53cf9a4dfe5e5a5c40f2aef6c33b36da697f4df52f8688e"
       }
@@ -73,8 +73,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:cdbac34dd784b746b9b847a5119a6270f848c09b382aae0519f97afda07e1d7a",
+  "review_digest": "sha256:e6e40d52e16855a07212f47436b38573e4bc5a943a1c6c488247c4b67df352be",
   "reviewed_fingerprint": "sha256:72e76db6da1548a50619845474d28185c3866840ef3aa17c0f4ff85edd3badb9",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0016"
 }

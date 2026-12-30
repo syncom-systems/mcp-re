@@ -11,7 +11,7 @@
     "theorem_id": "THM-0018",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read http_profile.bound_response_full_result. In the floor verifier: verify_under takes SignatureOver (base, sig) and passes the same two values to verify_ed25519_with; floor_bound_response and full_bound_response take a BoundExchange (response, request) that is destructured at once and pass-through to the same checks in the same order; sf_dictionary.rs shares one top-level split (QuoteScan) between split_dictionary and split_parameters with the same quote, escape, separator and trim rules, and member_value delegates its per-member refusals (empty member, neighbour label, label without a value) to labelled_value in the same order; signature_parameters.rs splits check_tail_spelling's refusals into has_empty_segment and has_space_outside_quotes behind the same single error. sigbase.rs resolves a covered component through one Origin (request for `;req`, else the message; a `;req` without a request is missing), derived_value and field_value: the same table of derived components, the same exactly-once field lookup with only SP/HTAB trimmed, the same MissingCoveredComponent for every absence, and signature_base still resolves the components before it serializes the parameters. block.rs became block/{actor,audience,continuation,request,response}.rs with the module tree and re-exports kept in block.rs. The 31 tests moved with their types and keep their names (31 before, 31 after). Production code moved as written except two spellings: HttpContinuation::verify's three-way `||` disjunction became three sequential ifs that check the previous-request handle, the response handle and the request-state digest in that order and return the same ContinuationBindingFailed, and rustfmt reflowed one refusal. ArtifactBinding and its vocabulary files are untouched. full_bound_response runs the floor over the same exchange first and then parses the response evidence block, as before. Tests that changed are mechanical (RequestSignature fields) or move an assertion into a helper with the same expectation. The claim, premises and the THM-0016 dependency are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor, and every tested symbol the unit names still names a test function.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-07, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read http_profile.bound_response_full_result: every file of this unit that differs from that record's commit, as a diff against it. digest.rs: gains the RFC 8941 byte-sequence codec (standard base64 with padding; a decode failure is InvalidSignature) moved verbatim from sign.rs. verify/floor/signature.rs: one import path follows the codec's move; no logic changed. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {
@@ -30,7 +30,7 @@
         "mutation_probes": "sha256:78f65d9ce863804df3776bdc94aa10ca9bf1bfac827085bfff9ec6f39ca42451",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:c6bb68f9a9f7983f5817eca6ea8992d8396782ea8c498b5eb6acd7db81670500",
+        "source_inputs": "sha256:e4d484a1cd6aab839ca13d7a1bb10a866a10e5965ffd6d2b42ec6dddd9276423",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:45668fc919cf8b4a83ffeaf9fbdb374a7080b1ecaad8026cdcde255784b8d322",
         "test_selection": "sha256:0433435fc8d971544d0a7cb2f6f287bc081de43e95eab495d2a19ae55ab4f393",
@@ -47,8 +47,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:1109fb4b84f3cae428e9669f5e82bab5fef6e39bba175bc9bf0dfee432e115b5",
+  "review_digest": "sha256:483df35aa4b0472e80ff4019c9bc4cd327766330d7ef22e2152fd1e9eed31154",
   "reviewed_fingerprint": "sha256:00a2ad36b2e97cdd6c0d69ee2bac1f1481fc7431c0c5643f85011500a3f9c576",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0018"
 }

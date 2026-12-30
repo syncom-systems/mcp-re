@@ -7,7 +7,7 @@
     "theorem_id": "THM-0062",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read proxy.delegated_signing_credential. delegated_server_signer/mod.rs changed only in its tests (assertions folded into tuple or named-value comparisons with the same operands, including the poisoned-lock recovery test, which still asserts the poison, the held key, retirement and self-heal). signing_plane/rotation.rs now keeps the loop as rotation_pass/rotate_once over a RotationScope and moves wait_for_window and window_opens_at to rotation/wait.rs: the stop check (halt or permanently retired), the skipped wait while retrying, the epoch observation, the attempt and the Retry/Halt/Continue outcomes are unchanged, and the wake instant keeps the checked_sub fallback to i64::MIN. trust_epoch_advance.rs and signing_plane/mod.rs take the scope; the raw-read gate change of #1255 swapped into_inner for config().clone() in a test. The claim, premises and dependencies are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor, and every tested symbol the unit names still names a test function.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read proxy.delegated_signing_credential: every file of this unit that differs from that record's commit, as a diff against it. signing_plane/mint_successor.rs: the failure count, time to expiry and backoff come from FailedAttempt::record, and the halt-or-continue step from FailedAttempt::wait. signing_plane/rotation.rs: declares and re-exports the failed_attempt module. signing_plane/rotation/failed_attempt.rs (new): record counts the failure once, reads seconds to expiry and computes rotation_backoff from the two, as the three call sites did; wait returns None on a halt and the count otherwise. signing_plane/trust_epoch_advance.rs: the three failure arms use FailedAttempt; each still warns, backs off and retries with the same count, and none advances the epoch. Registry: test_selection moved because test and probe selectors were repointed to the modules the code moved to and tests for the new owners were added; none was removed. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {
@@ -26,10 +26,10 @@
         "mutation_probes": "sha256:f4d08f7a3bfc25bb51c5543b878925c53efeca1d56c759f8a7551c69eebe364b",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:d49c905efe240541777a1a3b47e4fe318c1d8c83ec620acc81352f79a29f10bd",
+        "source_inputs": "sha256:3f318131b9df3980beb2c14884cfc0a7eb1d6490a78a404fea62f396cde8bd3b",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:c9935a952d51f9dac5b847ca5d4340b67e087846cede57132904c16cacae8516",
-        "test_selection": "sha256:cfc12bfe3c8f48d3220d2b58eb1a6763f920a211ed764468c365c257bcd9323f",
+        "test_selection": "sha256:4ad0bc65de0a6b78a6ed5f38091a818e55ff2f0a25ff4c8e2791cd6523e4fbd8",
         "test_sources": "sha256:6303eeed566fa034be06059a89558bad73c9a1a0fe742a69e9e5424245f2f609",
         "trusted_assumptions": "sha256:85d3927b433937a847ab13926d9b24d483cf7997690e693d5d45ff63c0d95bb5",
         "unit_id": "sha256:599237ee9ef9e7732f5aae703296c209118f40559e1f4751c0a814d072b70aca"
@@ -39,8 +39,8 @@
     "theorem_dependencies": {},
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:1a1cb884a331d2ee14e3596ccf5277f4c6515dd63b60c354014907e0880341d2",
+  "review_digest": "sha256:81c2332469ac57bc1d2e3f56a36f52733df68a98cfc19fc8283e11443a613f83",
   "reviewed_fingerprint": "sha256:e87e43867b5c6882c43d636703e6d7cc860808cd62d2e4fb060a8a46b6a8f5b9",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0062"
 }

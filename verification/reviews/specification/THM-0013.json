@@ -7,7 +7,7 @@
     "theorem_id": "THM-0013",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read proxy.online_ocsp_reachability. config_state/validation/residue.rs lost the --target-uri clause (a RequestTarget owner took it, from the merged architecture work #1253/#1255) and validation/mod.rs lost into_inner; neither touches the OCSP refusal. legality_violations still extends with residue::ocsp_mode_violations and ocsp_responder_url_violations, online_ocsp_refusal still refuses OnlineRevocationEvidenceRequest::Required in every build, and the startup characterization test asserts the boundary's own refusal and its text for a programmatically built config (its assertions moved into a Refusal helper). The claim, premises and dependencies are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor, and every tested symbol the unit names still names a test function.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-07, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read proxy.online_ocsp_reachability: every file of this unit that differs from that record's commit, as a diff against it. tests/integration/continuation_installation_test.rs: the source-inventory rule now requires the single with_continuation_store attachment to sit inside the install_capability call naming Seam::MrtrContinuationStore, and its tamper checks prove the rule fails for another seam's name and for a different installer. No production source of the supporting unit changed; only the test source named above did. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {},
@@ -28,7 +28,7 @@
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:69fa0c82bb0d5f132b8f1d5bd84c7bd607dddfe7d8a54577956528bc9d8305b0",
         "test_selection": "sha256:18c8d11e1820f63051a63d5341b731f750391f716ebde1eea3b274c2dd75dbd5",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:bb790460d5bd260172d7076037fc3278706c2a068a5d04e46d6c24790b1d652b"
       }
@@ -37,8 +37,8 @@
     "theorem_dependencies": {},
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:08111ce92d868015a14c4b1a79ca19ed9f798f15dd572bfd9606defd715e5818",
+  "review_digest": "sha256:2bbdad7501e0d233be57cb13511e4b96056dec7dc37e756e03cea96a218635e7",
   "reviewed_fingerprint": "sha256:222ff157f0f34c256f60fa3a0c8d440cb509a4fc7a28098d89ea87358ef7880e",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0013"
 }
