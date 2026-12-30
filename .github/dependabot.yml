@@ -95,6 +95,12 @@ updates:
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "x509-cert"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # rustls is held at 0.23.47. 0.23.48 deprecates `crypto::ring::default_provider`, which
+      # every TLS configuration here names explicitly, and reorders the default key-exchange
+      # groups; the lint lane's `-D warnings` refuses the deprecation. Moving past it is a
+      # change of crypto provider, decided as its own piece of work and not by a lock bump.
+      - dependency-name: "rustls"
+        versions: [">=0.23.48"]
 
   # sdk/typescript ships an npm package; demo/video/mcps-intro is the render-only
   # demo where the postcss advisory landed.
