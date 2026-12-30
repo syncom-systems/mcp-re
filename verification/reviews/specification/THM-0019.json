@@ -10,7 +10,7 @@
     "theorem_id": "THM-0019",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read http_profile.delegated_bound_result, delegated_unbound_result and delegated_credential_chain against the commit that last wrote the record. In the verifier: the floor and full bound-response verifiers take one BoundExchange (response, request) and signature checks take one SignatureOver (base, signature), with the same checks in the same order; sf_dictionary.rs shares one quote-aware top-level split (QuoteScan) between the dictionary and the parameter splits with the same quote, escape, separator and trim rules, and its per-member refusals sit in labelled_value in the same order; check_tail_spelling's refusals moved into has_empty_segment and has_space_outside_quotes behind the same single error; the profile-tag test is `!= Some(PROFILE_TAG)` where it was a match with the same refusal. In the delegation module the three revocation identifiers are tested together with the same DelegationRevoked refusal and the cnf self-consistency test moved into cnf_is_self_consistent unchanged. delegation_e2e_test became a directory (fixtures, signing, verify); each cited test keeps its name, expected HttpProfileError, epoch set, revocation and verification instant (Checks::STANDARD is the credential's epoch, nothing revoked, NOW; the stale-epoch and revoked-key tests state their own). The claim, premises and dependencies are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor, and every tested symbol the unit names still names a test function.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-07, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read http_profile.delegated_bound_result, http_profile.delegated_credential_chain: every file of these units that differs from that record's commit, as a diff against it. digest.rs: gains the RFC 8941 byte-sequence codec (standard base64 with padding; a decode failure is InvalidSignature) moved verbatim from sign.rs. verify/floor/signature.rs: one import path follows the codec's move; no logic changed. tests/delegation_e2e_test/signing.rs: three forgery helpers pass a ResponseSignature; no assertion changed. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {
@@ -32,11 +32,11 @@
         "mutation_probes": "sha256:313cee4e708a72478074a95caf5cde0a4e17ec662301f1a48cea82151f7546bb",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:e27a5d7e174191c6f46833ea19edaef0d62dfacff105c2cb168dc62ec9280452",
+        "source_inputs": "sha256:58bd96a96eacbc6ca52b077856943e58904be8b9535f09877acdaabd529876b7",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:7cb8b9f1bf3e6035deeeda628ecaacdd9aef5da4f096ba79afbe7cb9dd8767ec",
         "test_selection": "sha256:94621dea35e6a0bf78d8b3fa55d76d9e46d5d29731f9ed4fa50cd911d356f593",
-        "test_sources": "sha256:4b201a024060468c9946d9d5204f7697aa95aa458531ab8c2be160b6189bbdfe",
+        "test_sources": "sha256:32b27fe776ce1d012d6079af09f17ec0cfc2e6a461a82f1dd982f736316a49c1",
         "trusted_assumptions": "sha256:71002ecbef6ab6ae20e2f3b437fe01a3d061545c23c9d1292091688916dea262",
         "unit_id": "sha256:c75cbcbaeaacf8880582c34871401a34b18c592b75efd4408fc2bbd7a0a964a7"
       },
@@ -52,11 +52,11 @@
         "mutation_probes": "sha256:a37582caa83f9f94d13db2a653308d85bba75f130ef1fdcadd57b907bae57c33",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:4510783857e34a2546378631dd91436d2023eaa4863241b9616f1b9f083485aa",
+        "source_inputs": "sha256:2672f51333985c234bd7287f018d96f52fc89cf3c53420f6e7d4c6789c4570ba",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:7ffc1f205b8c625daca3c7d9358ce73bc5ed5b40a4382b94061103b9f0e5caae",
         "test_selection": "sha256:c0771ec6ef6c7d2d96f3e3633c5c51dd27eb4675932ad8749ca80d49061182da",
-        "test_sources": "sha256:4b201a024060468c9946d9d5204f7697aa95aa458531ab8c2be160b6189bbdfe",
+        "test_sources": "sha256:32b27fe776ce1d012d6079af09f17ec0cfc2e6a461a82f1dd982f736316a49c1",
         "trusted_assumptions": "sha256:c488f25e47e6b904ffc0878eecd0d8c2f665d6ea14450dec091a80d1f533d2ae",
         "unit_id": "sha256:c551021ed9679349f0785a9c93dee403e0227026446bc1a3ceb29c6b35b111a9"
       },
@@ -88,8 +88,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:e698e67d63a92b146c6ad890b069471ccf5b1f6cf94db6ee0aa1c71d14fb40d4",
+  "review_digest": "sha256:9cadc3bbcb698f5f5ece4d21b2270984105ce6c229f6b7b5c2bc00dba70206ed",
   "reviewed_fingerprint": "sha256:d8533de749f9b50c40ffc6d4ffbd3b2353e49e4b6619171ff2ad6f834d7fc70b",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0019"
 }

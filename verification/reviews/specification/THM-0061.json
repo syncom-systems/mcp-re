@@ -7,7 +7,7 @@
     "theorem_id": "THM-0061",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read client.execution_contract, client.proxy_reply_disposition and client.receipt_contract_carriage. response.rs production is unchanged; execution_contract.rs and result_classification.rs are unchanged; result_class.rs changed only in its tests (assert_each_refused over the same malformed and unrecognized resultType bodies and the same two errors). In mcp-re-client-proxy, build_signed_message(McpMessage) replaced the request-or-notification branch on the id key's presence and the same request_id helper is read by the signer and the verification path; Arrival carries the reply and its arrival instant together. The execution-contract tests compare the same fields as tuples (unstated, did-not-run distinct from unstated, unrecognized tokens refused, retry refusal). The previous record named the owner as reviewer; it is replaced because its fingerprint no longer matched the tree, and the owner's earlier reading stays in git history. The claim, premises and dependencies are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor, and every tested symbol the unit names still names a test function.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read client.proxy_reply_disposition: every file of this unit that differs from that record's commit, as a diff against it. client-proxy proxy.rs: handle classifies a notification and addresses the reply from the SignedRequest (is_notification, request_id) instead of re-reading the plain message; both verification paths obtain trust through ClientVerification::with_trust, which composes resolver and revocation for a required route and loads the current anchor set for an anchored one, as the two inline matches did; the issuer pin, the non-2xx notification path and the fail-closed arms are unchanged. client-proxy proxy/arrival.rs: the request_id helper is gone; the signed request owns the id. client-proxy proxy/plain_reply.rs (new): plain_error_from_rejection and plain_response_from_verified moved here byte for byte in their logic, with their tests. Registry: mutation_probes and test_selection moved because test and probe selectors were repointed to the modules the code moved to and tests for the new owners were added; none was removed. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {},
@@ -41,13 +41,13 @@
         "governing_boundaries": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "lean_theorems": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "measurements": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-        "mutation_probes": "sha256:78ac5ecd383b08674f7fefebd8e8aabbcb8a7f1964cf3b33390d13d457386e5e",
+        "mutation_probes": "sha256:360cbe947f5530d09fab83ee452f7e70ded9c864427e498b7e6bddcd95f9f1ee",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:c5668c965026291ec24aa280b41bf8c083e224adca8cdfae9120e601f111c05a",
+        "source_inputs": "sha256:2df5b708f1e9f37e4d206cf0071188ab007b49c525290337a044b419da8aa607",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:aa8d29a9920701ef0687378826f5dbfb358823c754d99a340e07d6a10434c343",
-        "test_selection": "sha256:89ceb94e9e1f38bdd082bf70b4db7dc754d4410bc677c332385d3c44ecd9e6d2",
+        "test_selection": "sha256:f5e6f9a2fb28b8b0f51238b6a91c90c6693d293a5ac6c7243cfa3b25148d4772",
         "test_sources": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:5c6e3ce662ab8002f9060f2d3e16f1f9c0c201b1172f09b5c97c5f5e506bc81e"
@@ -77,8 +77,8 @@
     "theorem_dependencies": {},
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:6768de07d94fcd54e850bf1c1f1d227c01fd496a52b5d5ed03018fec38755f70",
+  "review_digest": "sha256:54ea7ad567d1a4cb7d5ba0c037ddf2c6e08e1d4b38772ab96e449e12ee486ad8",
   "reviewed_fingerprint": "sha256:0b5ec6c9032561d5de456796d26561cb1e60935441c5c8b0360f9b681e56ec87",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0061"
 }

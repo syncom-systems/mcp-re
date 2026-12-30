@@ -7,7 +7,7 @@
     "theorem_id": "THM-0089",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read proxy.kms_endpoint_authority. kms_endpoint_policy/mod.rs was split into scheme, authority and host stages (host.rs holds check_host, check_bracketed, check_numeric_tail and check_port); kms_endpoint_authority now runs split_scheme, bare_authority and split_host_port in the same order as the old inline body. I compared the old and new production text clause by clause: the https/http scheme gate, the empty-authority refusal, the query-or-fragment refusal, the userinfo refusal, the bracketed-IPv6 check, the literal-name character set, the numeric-tail IPv4 rewrite refusal, the port checks (non-numeric, leading zero, over 65535) and the plaintext-loopback-by-address rule are the same conditions with the same messages. authority.rs and endpoint.rs (the KmsEndpoint producer) are unchanged, so the single decision and its consumers stand. The unit's tests moved into helpers: the hostile-character and admission corpora are the same sets, the refusal tests assert the same redaction (the configured token and userinfo never appear), and the client-side check now reads the host and port through ureq 3's http::Uri after the ureq upgrade, with an added check that the resolver does not canonicalize an admitted numeric host to another spelling, which is stricter than before. The claim, scope and premises are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read proxy.kms_endpoint_authority: every file of this unit that differs from that record's commit, as a diff against it. tests/integration/continuation_installation_test.rs: the source-inventory rule now requires the single with_continuation_store attachment to sit inside the install_capability call naming Seam::MrtrContinuationStore, and its tamper checks prove the rule fails for another seam's name and for a different installer. No production source of the supporting unit changed; only the test source named above did. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {
@@ -30,7 +30,7 @@
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:d08894d0d3a7eed56474f71766faac5a7831b424eb5ac2c02dcef99960ee2431",
         "test_selection": "sha256:b9f3a8f6a94d1326f3292bf3ad958e3052b361b2b4312dffefc6d7cb78f3ea00",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:2ba838c415493a955677ea89856614466b73a3eff24f8fa9d8802c49a34c0acf",
         "unit_id": "sha256:85ce049d49c995c9adf4afa8552e7a276a070525649af164d495b3bfcec0d81d"
       }
@@ -39,8 +39,8 @@
     "theorem_dependencies": {},
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:6ea172c79ac364aebe0d1fc47572b093552056ad3060a0f87fc5407ca92a118f",
+  "review_digest": "sha256:49aef34e2ec81e1b9b65dfd686b9c12eb30447e182bb186df5e9a017e8fbf271",
   "reviewed_fingerprint": "sha256:e72c8e86f82919aa6ff4b0e74981dfdd72fe41bb0147193e8bddc1b0d297d4c3",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0089"
 }

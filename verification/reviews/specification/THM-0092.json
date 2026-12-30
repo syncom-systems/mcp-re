@@ -11,7 +11,7 @@
     "theorem_id": "THM-0092",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read http_profile.fleet_strict_store_class, proxy.replay_admission_gate and proxy.replay_tier_production_minimum. The production sources of the first two (mcp-re-http-profile/src/dispatch.rs and dispatch/replay_posture.rs; mcp-re-proxy/src/http_profile_dispatch.rs and http_profile_dispatch/core_projection.rs) have no diff since the last review, and neither do their in-source tests. In replay_tier.rs only the tests changed: the parse-refusal, wire-name and strict-minimum assertions became table loops over the same cases with the same expected values (wait-quorum and linearizable meet the minimum; the async and single-store tiers do not). The cited integration tests in http_profile_dispatch_test.rs are identical body for body; the two cited dispatch_test tests differ only in building their verified evidence through verified_from_client_a, which passes the same key, key id, fresh nonce and block. The claim, scope and premises (ASM-0040, ASM-0041 as registered) are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read http_profile.fleet_strict_store_class, proxy.replay_admission_gate: every file of these units that differs from that record's commit, as a diff against it. dispatch.rs: prepare_http_dispatch asks the verified request for its replay key instead of assembling it. tests/integration/continuation_installation_test.rs: the source-inventory rule now requires the single with_continuation_store attachment to sit inside the install_capability call naming Seam::MrtrContinuationStore, and its tamper checks prove the rule fails for another seam's name and for a different installer. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {
@@ -32,7 +32,7 @@
         "mutation_probes": "sha256:8f1ca00717b9423436ba05184f464bc1197f61813c12a9f9d512402a12a5dc04",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:615131beebe1c4439c82e4fe32f7623e1ae83d258b24bd89d8b6ed9ba793c900",
+        "source_inputs": "sha256:c66a726a729f5b3e1fcde58ca0e14e130234ff7b5a2fb2a93a7607b96ad87ac5",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:a8e54385ebe0f1f4f73a32728618968bf99ecf53ab31d29fe2957672a9a3c860",
         "test_selection": "sha256:8c4a6ed02810eb3fe33308ac6a74db7e986ae471cd4d8264504b708af338a607",
@@ -56,7 +56,7 @@
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:ad48968d5fea2584dcce4e99bd6e7a5644e7aa3ea3273b3145639a12091e08ca",
         "test_selection": "sha256:758b936dc4f069093f0e9f9b2fbf05c594c695dbe6ccd00107c9e6fc1e48dffc",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:3ccfd7f3402efc5e0067fb8334a20a27e1f264fe14c2191b6a4eaca54b3ba7dd",
         "unit_id": "sha256:1bf6406039b41fa8e52dba336e778172567a54eb8d265aaac10b19efee49d4f8"
       },
@@ -109,8 +109,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:f4ec76e08a83ef6a497afc3bc0d0b861940186afe5f78321ffe4100ded5240cf",
+  "review_digest": "sha256:6dd8060f2fc72eb7d269de04fbcaab5e3e86e03bd270ac9114068ec8926e4796",
   "reviewed_fingerprint": "sha256:49569e318ea23f11449d3e262a2be902b477bb8e2c189576ed6271cc62b1f4db",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0092"
 }

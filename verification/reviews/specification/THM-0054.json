@@ -10,7 +10,7 @@
     "theorem_id": "THM-0054",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read proxy.client_certificate_posture. tls_listener_state/client_verifier.rs, client_revocation_posture.rs and the CRL reload worker's verifier construction are unchanged in production; the plan reads became accessors of the sealed plan. The handshake controls in tls_test.rs moved their helpers into tls_test/{pki,serving,signers}.rs: each of the four cited tests (revoked client, stale CRL, undeterminable status, non-revoked client) keeps its CA, serial, CRL, assertion and expected failure, with server_config_trusting replacing server_config_with_crls_for at the same inputs. client_verifier_posture_test now names tls/fault_accept_any.rs as the one other ClientCertVerifier and additionally requires tls/mod.rs to compile it behind the fault feature, which is a tighter source check than the one it replaced. The claim, premises and dependencies are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor, and every tested symbol the unit names still names a test function.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read proxy.client_certificate_posture: every file of this unit that differs from that record's commit, as a diff against it. tests/integration/continuation_installation_test.rs: the source-inventory rule now requires the single with_continuation_store attachment to sit inside the install_capability call naming Seam::MrtrContinuationStore, and its tamper checks prove the rule fails for another seam's name and for a different installer. No production source of the supporting unit changed; only the test source named above did. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {},
@@ -31,7 +31,7 @@
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:4520c0eb6db9d05668e7ed848b1824c5018e790b39b76ee330ca94969d2caa9c",
         "test_selection": "sha256:e04b2aa546fa83fc93fbe20d7a15028f8305d477e3689c8047f7c813132a3b1a",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:68b8d6efd597b2a56f8f696cab6e669fe98eea720eb6e7bb3d89a4ad9b1f5ecb"
       }
@@ -43,8 +43,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:69d18e85eb1275a9e2598aa4cf893d0bfcf360ed6e6d12bff3cdd5b9a1c032e4",
+  "review_digest": "sha256:d574b3d1a672c64def3d9408c6852dfad79871264ff4622da6faa727f1b4d4ea",
   "reviewed_fingerprint": "sha256:ca274e81669473a92ae8f64f2a2bf68ce443211586c540fa60f9346f4fb7b065",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0054"
 }

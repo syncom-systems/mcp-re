@@ -9,7 +9,7 @@
     "theorem_id": "THM-0024",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read proxy.certificate_identity: its sources have no diff since the last record. The only changed input is test code: certificate_identity_no_fallback_test.rs moved two assertions into refusal_for, field_absent and assert_absent_without_fallback, which still mint the same leaf, interpret under the same selected policy and expect the same SelectedFieldAbsent refusal with the weaker fields present as decoys; the malformed-first-value tests are untouched. The claim, premises and dependencies are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor, and every tested symbol the unit names still names a test function.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-07, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read proxy.certificate_identity: every file of this unit that differs from that record's commit, as a diff against it. tests/integration/continuation_installation_test.rs: the source-inventory rule now requires the single with_continuation_store attachment to sit inside the install_capability call naming Seam::MrtrContinuationStore, and its tamper checks prove the rule fails for another seam's name and for a different installer. No production source of the supporting unit changed; only the test source named above did. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {
@@ -32,7 +32,7 @@
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:8813391501e4f8dcd026734cd89519628312f8ff2a4512567ebd1bd0fb524bc4",
         "test_selection": "sha256:15bc8d317b91db333dfb45c2cf444d408343eab504a543cc7e7eb8e77d62b75a",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:201b81d1c6edaa55ba30621345e8bc95896f385000a161d0834b8a9c51890ba9",
         "unit_id": "sha256:c9418dd0a8cb1d6c8c5c8c0da07f33bd535406e4c46b30528f01538782f12a73"
       },
@@ -83,8 +83,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:6d34292d4420c359ee790e05a327522bb9ab311b0793f4737542d63afaaacfda",
+  "review_digest": "sha256:96dfdf97b3d27b64122d1545fc4e958882e06f0bf810c55c3877bdecc77f8fd6",
   "reviewed_fingerprint": "sha256:49de376b15e2eccb2dc8cba1c7b31a9c56fdd623ecc92731152b6ce03ce79893",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0024"
 }

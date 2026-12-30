@@ -9,7 +9,7 @@
     "theorem_id": "THM-0111",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read the nine units: the three taxonomies (core, policy, http-profile carrier projection, client binding-spec refusal) have no diff. The guard test audit_vocabulary_guard_test split into corpus.rs, producers.rs, source.rs and vocabulary.rs. no_producer_outside_core_mints_a_wire_token now calls producers::assert_no_carrier_mints_a_token and assert_projections_decide_the_verdicts over the same six carrier files, the same projection signatures and the same wildcard refusal; Source::mcp_re_literals returns the same set as the old scanner. mcp-re-test-paths gained is_test_file: a file whose first code line is #![cfg(test)] is test code, which is true of how rustc compiles it, so such a file correctly leaves the production half; production_lines is otherwise unchanged. 59 of 64 cited tests have identical bodies; the four brace-scan tests differ only by sharing assert_region_elided (the identifier-ending-in-r test now also asserts the region's body is elided, which is stronger than before), and the fifth is the test above. The claim holds. Every cited Rust test still exists by name; I compared each one's body with its body at the last record's commit and name the ones that differ. Helper functions that unchanged test bodies call were not all diffed. The mutation lane was not run. Evidence class as registered. || Re-read after the SDK binding refactor (#1370), 2026-11-08. The only input that moved since the last record is verification/generated/rust-targets.json, whose file lists gained the new sdk/python/src and sdk/typescript/src modules (entry_points, results, sign_inputs, verify_inputs); no vocabulary taxonomy, guard test or mcp-re-test-paths source changed (git diff since the last record is empty for them). The guard still scans sdk/python and sdk/typescript as producer trees: audit_vocabulary_guard_test passes over the new files. The claim holds. This record is NOT an owner signature: it attests the agent's reading only. Evidence class as registered.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read conformance.verdict_vocabulary_scope: every file of this unit that differs from that record's commit, as a diff against it. generated/rust-targets.json: the three new source files are listed under the targets that compile them. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {},
@@ -106,7 +106,7 @@
         "mutation_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:76a9f0601000fee9bf9fffc6a3c675614ff55f9b5d60047cb30dc77828e4c69f",
+        "source_inputs": "sha256:af4f9bdca324005c2ec0b8094ed2b5105cf40d9d77e78c328978e63ec297b791",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:7fff2e4e58cd29ce3d8dcd05245ff1531bdd85a71cbd98ad74bffc39a9a4caa3",
         "test_selection": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
@@ -181,8 +181,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:4a842239139d987456e6913763d90b813d99a2c5fc7889074be7e8468d401322",
+  "review_digest": "sha256:714a6a18a2a80f3c7d29b52b717fc8063915e88e97de016f191dac245a649fb3",
   "reviewed_fingerprint": "sha256:f3f5713603a624cc6836ed1928f42ebbb45a5401b1a111194ced0f6e6a1f7d3c",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0111"
 }

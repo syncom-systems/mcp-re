@@ -7,7 +7,7 @@
     "theorem_id": "THM-0096",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read proxy.continuation_installation: app.rs became app.rs plus app/{boot,planes,transport,capabilities,serving}.rs. The continuation wiring moved verbatim into app/capabilities.rs::with_correlation: mrtr_continuation_store(&continuation_plan(), control)?.into_parts(), the store attached only when Some with DEFAULT_CONTINUATION_TTL_SECS, and Seam::MrtrContinuationStore declared exactly once from the same value. continuation_installation_test now reads the whole composition tree (composition_production()) and its three counts (one with_continuation_store, one mrtr_continuation_store, one Seam::MrtrContinuationStore) hold on the new tree; the two cited rule tests differ from the old only in message text and in that reader. serving_capabilities/continuation.rs, config_state/continuation_control.rs, startup_posture.rs and seam.rs have no diff. The claim holds. Every cited Rust test still exists by name; I compared each one's body with its body at the last record's commit and name the ones that differ. Helper functions that unchanged test bodies call were not all diffed. The mutation lane was not run. Evidence class as registered.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read proxy.continuation_installation: every file of this unit that differs from that record's commit, as a diff against it. app/capabilities.rs: the five optional capabilities (audit record, evidence retention, verified-context carrier, continuation store, admission currency) are each installed through install_capability with the seam and attachment they had inline; refusals still propagate before any attachment. tests/integration/continuation_installation_test.rs: the source-inventory rule now requires the single with_continuation_store attachment to sit inside the install_capability call naming Seam::MrtrContinuationStore, and its tamper checks prove the rule fails for another seam's name and for a different installer. Registry: mutation_probes moved because test and probe selectors were repointed to the modules the code moved to and tests for the new owners were added; none was removed. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {},
@@ -21,14 +21,14 @@
         "governing_boundaries": "sha256:207f9fe6503413ae8a3679141c61c3b1da0df6c6fd612acc58a9fa0923ad25cf",
         "lean_theorems": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "measurements": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-        "mutation_probes": "sha256:38039a90aeeda046e40e1c0ef4d00d3f2b66b9ce2924b89eb39676b6605eeae0",
+        "mutation_probes": "sha256:c8d6b040282d24691273a925cf5f4ebb57d70a8d71ebe51295f6bc7a5f1b0e2d",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:9ce09190084767376029d8af577b82977d2592bcebf60c7a8525e6326b11d343",
+        "source_inputs": "sha256:4f95a3ab87106227f072f2a16829b3e30f14526f2716b5d83eac491e51a5d977",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:446f98d28713b2ca1f33e8a268ae5ae15aa6e552e0c34d6d47b06ea80abf8b84",
         "test_selection": "sha256:4282b3468a75f75dfce8f139435312e220a606e6e09bf5c87e7866ff0b16a65a",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:d45421a047dfda46affa071f64693474d943f1e9784954e49a5611b474b7f966"
       },
@@ -97,8 +97,8 @@
     "theorem_dependencies": {},
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:ca58e7ad4411c060023a131e528666720b537a8e980f56e519d2d5fd428511fa",
+  "review_digest": "sha256:4df72ded010098bc520551e66fae5bafaf418fa51fb715415820229f2f75eed9",
   "reviewed_fingerprint": "sha256:97fb6e966903e09f0e9fedf634f46a536bafa48384318a88200955a692e4ad4a",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0096"
 }

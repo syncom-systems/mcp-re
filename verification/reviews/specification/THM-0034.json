@@ -23,7 +23,7 @@
     "theorem_id": "THM-0034",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read proxy.request_peer_binding (no source diff) and proxy.transport_binding_application. transport/ingress/v2.rs now takes the node's trust as one LbAssertionV2Trust and splits LbAssertionV2Binding::verify into check_signature, check_freshness, check_route, check_request_binding, admit_recorded_facts and verified; the steps run in the same order (key lookup and signature, freshness and expiry, request binding, audience, ingress identity, recorded facts) with the same rejection for each, and the same revocation outcomes. Peer-to-subject binding in request_peer_binding is unchanged. The claim, premises and dependencies are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor, and every tested symbol the unit names still names a test function. The previous record named the owner as reviewer; it is replaced because its fingerprint no longer matched the tree, and it remains in git history. Owner ratification of this reading is the owner's act.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-07, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read proxy.request_peer_binding: every file of this unit that differs from that record's commit, as a diff against it. verified_request/mod.rs: VerifiedMcpRequest::replay_key builds the same five-field key (profile id, signature label, actor id, audience hash, nonce) from the same fields dispatch read, with a Verus postcondition over the four string fields. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {},
@@ -40,7 +40,7 @@
         "mutation_probes": "sha256:8995747313fd5de952ab0c0390895208aa865efbf13772e165fcee812ad4cab8",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:dafba58c7cddc247dab3c8d30da687e5bef5b6f2c4bfed7ce311dd0b682b24e8",
+        "source_inputs": "sha256:b44892005a1cc2a8488716551a20b77d9e2e5f1612dbc85647aa1893d4e3b208",
         "structural_probes": "sha256:158fa55e917094e02100cf563bdc5ceb1b2763e256334194088b032af9d51353",
         "test_evidence_definition": "sha256:6bf32c38a9aa46b27d84bd3fd53780d9d7d0a540e9e6a317128f3fed658a4843",
         "test_selection": "sha256:1b9010bd41eba4c2108a2349c908215ebfd5311f3d53aa5779079cbfda0a1611",
@@ -89,8 +89,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:cbac2d8127d8affc437544b4fda3b2c4bf35d5e6f61051f9b44e67fc51fba018",
+  "review_digest": "sha256:b21720aecdbf165527fb3f0c0e67caf5fb9341d8a201854ba7fc5bbe3945f1c3",
   "reviewed_fingerprint": "sha256:896017e5d63a000440f25c37e5a28ca513abebf37217168f2792db352b3d036e",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0034"
 }

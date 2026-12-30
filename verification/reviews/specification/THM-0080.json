@@ -16,7 +16,7 @@
     "theorem_id": "THM-0080",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read proxy.serving_identity_provenance. tls.rs became tls/{peer,delegated,options,request_guard,fault_accept_any,mod}.rs: a sorted-line comparison of the old file against the new tree shows the resolver chain moved verbatim; served_channel_peer keeps the signature (accepted evidence, options, request, now) with no second credential parameter and still ends in resolve_channel_peer, whose body is unchanged. Both serving paths still call it once per request: async_serve and blocking_mtls_harness changed only to take the clock from crate::clock::now_unix, ServerOptions::target as a RequestTarget, ServedLimits and ConnectionBounds instead of one ServerLimits, and the Content-Length scan moved into content_length_values; none of that touches where identity or currency comes from. serving_identity_provenance_test.rs changed one line (DISPATCH_MODULE now tls/peer.rs); scripts/serving_identity_provenance_gate.py was restructured into named helpers with the same clauses (resolver defined, no forbidden parameter, each link reaches its authority, no raw-representation route, the online_ocsp residue clause) and passes on this tree. The claim, scope and premises are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read proxy.serving_identity_provenance: every file of this unit that differs from that record's commit, as a diff against it. tests/integration/continuation_installation_test.rs: the source-inventory rule now requires the single with_continuation_store attachment to sit inside the install_capability call naming Seam::MrtrContinuationStore, and its tamper checks prove the rule fails for another seam's name and for a different installer. No production source of the supporting unit changed; only the test source named above did. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {},
@@ -38,7 +38,7 @@
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:e37a211806d4cafd484cb520afa6925aa1104618d02b2e0962c35428999a20ca",
         "test_selection": "sha256:98e7462778f3ac04720135baefa986471e223488e27cc7b7da4d8be1de22102a",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:c18026c90d86e56f4d82d88c6ad95903580709ca4af5a61ccbaa2032e1c0223f"
       }
@@ -56,8 +56,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:a1a2e68e5ef567f09fd53e5fc69bcbff10ecd1c67429469653a51b4a14d417e0",
+  "review_digest": "sha256:5160d1d69d773c78797f8e56548728d92c3d7f44a0a45d0d43cf79b9ccc03d14",
   "reviewed_fingerprint": "sha256:e5fd5b87e8c336c522e5cb2f865ccf86a3983b80851c14390c270931ad2197b0",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0080"
 }

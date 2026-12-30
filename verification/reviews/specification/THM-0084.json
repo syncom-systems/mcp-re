@@ -7,7 +7,7 @@
     "theorem_id": "THM-0084",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. It replaces a record naming the owner as reviewer, because that record's fingerprint no longer matched. Read client.proxy_request_correspondence (mcp-re-client-proxy/src/proxy.rs and proxy/arrival.rs). ClientProxy::handle still builds one SignedRequest, forwards round_trip(signed.request()), and passes &signed to verify_reply (which derives ResponseExpectation::for_signed(signed)) or to verify_notification_ack (which verifies against signed.request()); the only differences are that the response and the verification instant travel as one Arrival value, that the id is read through request_id, and that sign_request now calls build_signed_message with an McpMessage, which dispatches a present id to a request and an absent id to a notification exactly as the old two-armed match did. The source-scanning tests still find the same call shapes in handle, verify_reply and verify_notification_ack; their item-end scanner was extracted into end_of_item with the same brace-depth rule. No second request is constructed. The claim, scope and premises are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read client.proxy_request_correspondence: every file of this unit that differs from that record's commit, as a diff against it. client-proxy proxy.rs: handle classifies a notification and addresses the reply from the SignedRequest (is_notification, request_id) instead of re-reading the plain message; both verification paths obtain trust through ClientVerification::with_trust, which composes resolver and revocation for a required route and loads the current anchor set for an anchored one, as the two inline matches did; the issuer pin, the non-2xx notification path and the fail-closed arms are unchanged. client-proxy proxy/arrival.rs: the request_id helper is gone; the signed request owns the id. Registry: test_selection moved because test and probe selectors were repointed to the modules the code moved to and tests for the new owners were added; none was removed. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {},
@@ -24,10 +24,10 @@
         "mutation_probes": "sha256:f66a90fca06ad85b1114ffb98fb8d962e18a02d5bc4afa1ce733f374599f2493",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:c5668c965026291ec24aa280b41bf8c083e224adca8cdfae9120e601f111c05a",
+        "source_inputs": "sha256:a82537a2175eada8ebfd76e0854a0e3cf2d570a687d260e3ed7187281608874a",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:1d01515e6067940deb26b04e59c10b09222dc5c61b30c6e8712afd4454cbf39b",
-        "test_selection": "sha256:cd9dde906b4b5d6edd02847c7cca3396fa9374d4fdc5b3df467f0bb98ec6ddd0",
+        "test_selection": "sha256:0f0f5b00093b4f84982f7e89ed2415b4bf1585f8f494b2cde76d862d231bc813",
         "test_sources": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:6c9a3ceed54c475d555d6ab5041a44a6d247e7d21d8620cbb7009fbe13003292"
@@ -37,8 +37,8 @@
     "theorem_dependencies": {},
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:0bc46228c3d445dcc31ef62069bb147c95f66c071b0ebaefdb9c9ffe3f6d960f",
+  "review_digest": "sha256:fdc8e201afea1d8ae04719ce55a5303c9fb2619ff39db2c812daeeef7506a5a6",
   "reviewed_fingerprint": "sha256:0645e05383a9a48cf8582e102f17bcb49240d7024c32ea716e34884cf6d292f9",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0084"
 }

@@ -7,7 +7,7 @@
     "theorem_id": "THM-0083",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read http_profile.request_envelope and proxy.outstanding_id_provenance. The request envelope is untouched; in envelope/response.rs validate_response_envelope was split into require_jsonrpc_version, response_outcome, require_error_shape, require_response_only and require_correlation, and the checks run in the same order with the same refusal clauses (not an object, jsonrpc, both or neither of result and error, error shape, result not an object, method or params present, id absent or mismatched, a notification never correlating); the in-file tests are unchanged. On the serving side a search of mcp-re-proxy/src shows validate_request_envelope called once in production, in request_admission.rs, and the decided OutstandingId is carried by the admitted envelope to answer_dispatched, which now receives it together with the dispatched exchange rather than as a separate argument; every other call is inside a test module. outstanding_id_provenance_test.rs is unchanged. The claim, scope and premises are unchanged. Evidence class as registered; V0 units are tested and probed, not machine-checked proofs. The mutation lane was not re-run by this reading; check-registries resolves every probe anchor.",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read proxy.outstanding_id_provenance: every file of this unit that differs from that record's commit, as a diff against it. tests/integration/continuation_installation_test.rs: the source-inventory rule now requires the single with_continuation_store attachment to sit inside the install_capability call naming Seam::MrtrContinuationStore, and its tamper checks prove the rule fails for another seam's name and for a different installer. No production source of the supporting unit changed; only the test source named above did. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {
@@ -50,7 +50,7 @@
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:a8c715a095dc17197d1e65f1e560323f4e22fdead35c894af4f6ce3b11cfcdd3",
         "test_selection": "sha256:8d5d76ec7edef906432e6f86442c02151a3e127562ab1ddd061d45e726b881f4",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:8988bbb728df2a144c392ce5267e0ab6cf882acbace12de6a69d186ca61b328d"
       }
@@ -59,8 +59,8 @@
     "theorem_dependencies": {},
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:58f4676e424d89363a06cee68ba84216ef3162c9f051ecb403df96bd0373eb7f",
+  "review_digest": "sha256:a5527ca6c4dd3181eda401a31c918c6d623d2619c11a37092453988c0535f9cb",
   "reviewed_fingerprint": "sha256:f51f19ff25e327d0839275a5da3ecb0f589d5eec151b7da0da841a3e6c51620d",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0083"
 }

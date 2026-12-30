@@ -11,7 +11,7 @@
     "theorem_id": "THM-0131",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. Read proxy.client_crl_next_update_gate (client_crl_publication.rs, no diff), proxy.client_crl_reload_republish, proxy.client_revocation_currency and proxy.retired_plane_cadence_retraction. The production changes are projections of the channel plan: ChannelEstablishmentPlan now exposes crl_paths, crl_reload_cadence_secs, currency_bound (which calls credential_currency_bound over the same two fields), credential_window and handshake_capacity, and tls_plane/mod.rs, client_revocation_posture.rs and crl_reload_worker call them where they read the fields. The latch that retracts the cadence, the succession check and the evidence constructor are unchanged lines. The tests build their plans through channel_plan with the same CRL paths, cadence and window values. Dependency THM-0054 is REVIEWED. The claim holds. The mutation lane was not run, and no test was run. Evidence class as registered (V0).",
+  "notes": "Agent re-read on 2026-12-30 at b8d2cd1eb, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-delegated-2026-12-30.md. This record is an agent decision under that delegation, NOT a personal owner signature. It replaces the agent record of 2026-11-08, whose review digest no longer matched the tree after the refactors merged as #1382, #1383, #1384, #1386 and #1387. Read proxy.client_crl_next_update_gate: every file of this unit that differs from that record's commit, as a diff against it. tests/integration/continuation_installation_test.rs: the source-inventory rule now requires the single with_continuation_store attachment to sit inside the install_capability call naming Seam::MrtrContinuationStore, and its tamper checks prove the rule fails for another seam's name and for a different installer. No production source of the supporting unit changed; only the test source named above did. Conclusion: each change is behaviour-preserving for what this theorem claims, and the claim holds as stated. The claim, premises and dependencies are unchanged. Evidence class as registered; nothing here upgrades a tested unit to a proof. Every tested symbol the units name still names a test function, and the Bazel test targets of the touched crates passed at this revision. The Verus and mutation lanes were not run by this reading; evidence stays NOT_ESTABLISHED until a complete verification run.",
   "review_components": {
     "encoding_version": 1,
     "premises": {
@@ -34,7 +34,7 @@
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:795f38e87f500c45b89b4df6abf9093e2d0db5386b4c19409012bf2fd5f86c6b",
         "test_selection": "sha256:4dfd18ab2496221d7a6e2b1c20550c27c4e8084758d54403c842a497751b4eb4",
-        "test_sources": "sha256:c470da46f277f367ea6d539ff07db4b0b1ff2a00fdf22a4dee74cbb9074952ab",
+        "test_sources": "sha256:793afbcd55a786eeadcd6b6912eefa8235e9ce24e3d39bab12192048da208dbb",
         "trusted_assumptions": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "unit_id": "sha256:af413c0fd0d82ad814e17ce7004dded0be2a3e3e3040ca9c1f102d6b08d1e029"
       },
@@ -107,8 +107,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:3d33ef37d170a10fde94aaa0a64be7b7d3d9d61dfbbd6648cbdc6549260b03c4",
+  "review_digest": "sha256:cd22655203c2d47967ab919841988c6b1177554fb751f4960cae47b9bbe90602",
   "reviewed_fingerprint": "sha256:9db314ae680c138e672f2a7be0169f06be6f03f0cf26494ccdacd83c21942e8f",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; delegated owner authority, directive of 2026-12-30; not a personal owner signature)",
   "subject": "THM-0131"
 }
