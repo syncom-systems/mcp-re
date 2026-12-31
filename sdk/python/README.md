@@ -190,7 +190,6 @@ a prebuilt `abi3` wheel and need no Rust toolchain.
 ```
 sdk/python/
   BUILD.bazel            # the PyO3 extension mcp_re_sdk._core, and the wheel (//sdk/python:wheel)
-  Cargo.toml             # the crate's description; its lock stays separate from the root one
   src/lib.rs             # the binding: sign_request / sign_request_with_signer /
                          #   verify_response (delegated) / sign_preimage
   pyproject.toml         # project metadata, dev extras, coverage gate; the wheel is Bazel's

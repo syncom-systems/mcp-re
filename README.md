@@ -338,9 +338,9 @@ unless MCP-RE is accepted through the official MCP extension process.
 
 ## Build and test
 
-Bazel builds and tests everything. Each crate's `BUILD.bazel` is its build; the
-`Cargo.toml` manifests describe the crates and their dependencies, which
-`scripts/crate_spec_parity_gate.py` holds equal to `MODULE.bazel`.
+Bazel builds and tests everything. Each crate's `BUILD.bazel` is its build, and the
+external crates are the `crate.spec` entries in `MODULE.bazel`, pinned in
+`bazel/crates.lock`. There are no Cargo manifests.
 
 **Everything at once, in cost order — run this before opening a PR and before any
 cloud run:**
@@ -383,8 +383,7 @@ SECURITY.md                Vulnerability-reporting process.
 THIRD_PARTY.md             Third-party-component policy.
 LICENSE                    Apache-2.0.
 NOTICE.md                  Required Apache-2.0 attributions.
-Cargo.toml                 Crate manifests' workspace (their description; Bazel builds).
-MODULE.bazel               Bazel module definition.
+MODULE.bazel               Bazel module definition, external crates included.
 
 mcp-re-core/                 Pure verification crate (no networking/async/fs).
 mcp-re-host/                 Client-side ambassador (signing + bound verify).

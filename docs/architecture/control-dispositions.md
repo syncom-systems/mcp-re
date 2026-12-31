@@ -4112,7 +4112,7 @@ frozen `created`/`expires`, by configuration alone, with every request still wel
 correctly signed.
 
 **Why `fixture_boundary.rs`'s three controls did not catch it.** They were not weak, they were
-scoped. All three read `mcp-re-host/Cargo.toml` through `include_str!` — the right instrument
+scoped. All three read the host crate's own manifest through `include_str!` — the right instrument
 for the two halves they own (the `#[cfg]` on each item, the feature not defaulted) and for the
 third way in they name (the **self** dev-dependency, which was correct throughout). The
 offending line is in a **sibling's** file, and `include_str!` cannot reach it — under Bazel the

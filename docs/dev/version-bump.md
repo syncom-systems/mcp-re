@@ -17,25 +17,16 @@ licensing, claim wording, conformance evidence, security review — is
 | surface | file(s) | moves with a bump? |
 | --- | --- | --- |
 | the canonical version | `VERSION` | **yes** — the single source |
-| Rust workspace | `Cargo.toml` (`[workspace.package] version`) | **yes** |
-| Rust crates | 12 × `*/Cargo.toml` with a literal `version = ` | **yes** |
+| Rust targets | `bazel/version.bzl` (`WORKSPACE_VERSION`, each target's `CARGO_PKG_VERSION`) | **yes** |
 | image tags | `deploy/cloudbuild/mcp-re-images.yaml` | **yes** |
 | k8s manifests | `deploy/k8s/*.yaml` | **yes** |
 | Helm **appVersion** | `deploy/helm/mcp-re-proxy/Chart.yaml` | **yes** — it names the image |
 | Helm **chart version** | `deploy/helm/mcp-re-proxy/Chart.yaml` | **only if the chart changed** |
 | changelog | `CHANGELOG.md` | **yes** |
-| Bazel lock | `MODULE.bazel.lock` | **yes** — it hashes every `Cargo.toml` |
 | Python SDK | `sdk/python/pyproject.toml` | **no** — independent cadence |
 | TypeScript SDK | `sdk/typescript/package.json` | **no** — independent cadence |
 
-Three of these are routinely got wrong:
-
-* **`MODULE.bazel.lock` records a content hash of every `Cargo.toml`**, so a bump
-  invalidates all twelve of them. Nothing fails when it is left stale: Bazel's default
-  lockfile mode is `update`, so the next `bazel` invocation silently rewrites the file and
-  leaves the tree dirty, and whoever notices it days later reads it as unrelated noise.
-  v0.15.0 shipped this way — the lock in git predated its own version bump. Stage 3 of
-  `local_gate.sh` regenerates it; commit what it produces.
+Two of these are routinely got wrong:
 
 * **Chart version vs appVersion.** `appVersion` names the image and tracks `VERSION`. The
   chart's own `version` is the chart's semver and moves only when the templates change. A
@@ -50,8 +41,8 @@ Three of these are routinely got wrong:
 
 1. **Land the work first.** A bump is not a change; it names one. Every functional commit
    should already be merged, and the tree clean.
-2. **`scripts/bump_version.sh <new-version>`** — rewrites `VERSION`, the workspace and
-   crate versions, the deploy surface and `Chart.yaml`'s `appVersion`. It refuses a
+2. **`scripts/bump_version.sh <new-version>`** — rewrites `VERSION`, the Rust target
+   version, the deploy surface and `Chart.yaml`'s `appVersion`. It refuses a
    non-semver argument, refuses a version that is not greater than the current one, and
    refuses to run on a dirty tree.
 3. **Write the CHANGELOG entry.** By hand — this is the one part that is judgement, not
@@ -62,10 +53,7 @@ Three of these are routinely got wrong:
    gate; stage 5 deploys the chart against freshly built images, which is what proves the
    tag actually resolves. Stage 4 is a local performance regression measurement; its result
    is performance evidence, not a release-qualification input.
-6. **Commit the regenerated `MODULE.bazel.lock`.** Stage 3 rewrites it because the crate
-   `Cargo.toml` hashes it records all moved. Leaving it out is invisible until someone
-   diffs the tree in an unrelated branch.
-7. **Commit, PR, merge.** Then qualify the merged commit (below) and tag it on `main`.
+6. **Commit, PR, merge.** Then qualify the merged commit (below) and tag it on `main`.
    No cloud operation is a step of releasing: no image build, no registry push, no SLO run.
 
 ## Choosing the number

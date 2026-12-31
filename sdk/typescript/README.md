@@ -236,7 +236,6 @@ if (v.outcome !== "success") throw new Error(`rejected: ${v.wireCode}`);
 
 ```
 sdk/typescript/
-  Cargo.toml             # napi cdylib -> mcp-re-sdk-core; OWN workspace (separate from root)
   BUILD.bazel            # the addon + its napi type definitions (//sdk/typescript:native)
   package.json           # napi config (binary name, targets), mixed Rust/TS layout
   scripts/               # build-native.mjs (Bazel build + stage), write-binding.mjs and render-binding.mjs

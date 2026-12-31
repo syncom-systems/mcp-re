@@ -2,7 +2,7 @@
 
 # Building MCP-RE from source
 
-Bazel is the build authority. There is no supported Cargo build, and the toolchains are the
+Bazel is the build authority. The repository holds no Cargo manifest, and the toolchains are the
 ones `MODULE.bazel` pins (Rust included), not whatever is installed on the machine.
 
 ## Prerequisites

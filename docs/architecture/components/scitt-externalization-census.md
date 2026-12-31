@@ -25,7 +25,7 @@ unreachable* — which is a different gap from *unimplemented*, and the two want
 
 | capability | evidence on this tree |
 |---|---|
-| Signed Statement wire form | Tagged `COSE_Sign1` over CBOR via `coset 0.4` / `ciborium 0.2` (`mcp-re-http-profile/Cargo.toml:21-22`), satisfying RFC 9943 §6.1: CWT claims at RFC 9597 label 15 carrying `iss`/`sub` in the PROTECTED header (`scitt/statement/`, `scitt/wire.rs`) |
+| Signed Statement wire form | Tagged `COSE_Sign1` over CBOR via `coset 0.4` / `ciborium 0.2` (the `coset` and `ciborium` specs in `MODULE.bazel`), satisfying RFC 9943 §6.1: CWT claims at RFC 9597 label 15 carrying `iss`/`sub` in the PROTECTED header (`scitt/statement/`, `scitt/wire.rs`) |
 | Receipt wire form | Tagged `COSE_Sign1` satisfying RFC 9942 §5.2.1 — `vds` protected, `vdp` → `inclusion-proof` unprotected, RFC 9162 MTH as payload; ATTACHED and DETACHED payload forms both accepted (`scitt/receipt/`, `scitt/offline.rs`) |
 | Inclusion proof | RFC 9162 §2.1.3.2 fold consuming leaf index AND tree size (`scitt/merkle.rs`), with a SECOND independent tree implementation in `scitt/prototype/tree.rs` kept deliberately separate as a cross-check |
 | Offline verification | `verify_receipt_offline` contacts nobody; the root is DERIVED from the statement under verification, never supplied (`scitt/offline.rs`) |
