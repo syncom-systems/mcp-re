@@ -12,6 +12,19 @@ or wire-format compatibility while the design lines from
 
 ## [Unreleased]
 
+### Removed — the Cargo manifests and lockfiles
+
+The repository holds no `Cargo.toml` and no `Cargo.lock`. Bazel already built from
+`MODULE.bazel`'s `crate.spec` entries and `bazel/crates.lock` and read no Cargo file; the
+manifests described the same dependencies a second time. With them go the crate-spec parity
+gate, the gazelle drift gate and the `gazelle`/`gazelle_rust` modules, and Dependabot's
+Cargo ecosystem. Two Bazel-only checks take their place: `scripts/bazel_srcs_gate.py`
+refuses a `tests/`, `examples/`, `benches/`, `src/bin/` or `src/main.rs` file that no target
+compiles, and `scripts/crate_spec_gate.py` refuses a crate spec no BUILD file names, a spec
+`bazel/crates.lock` does not pin, and a module lock that records a repin input. The crate
+graph stays under the daily supply-chain gate (RustSec advisories, yanked versions,
+licenses). `rustls` is held at 0.23.47 by an exact requirement in its spec.
+
 ## [0.20.0] — 2026-12-30
 
 Installable releases: Homebrew on Apple Silicon macOS, a Linux x86-64 archive and an OCI
