@@ -11,7 +11,7 @@
     "theorem_id": "THM-0116",
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "notes": "Agent re-read after the Code Health refactor, 2026-11-07, under the owner directive transcribed in verification/reviews/rulings/agent-rereview-after-refactor-2026-11-07.md. This record is NOT an owner signature: it attests the agent's substantive reading only. It replaces a record naming the owner as reviewer, because that record's fingerprint no longer matched; that record stays in git history. Read proxy.aws_kms_adapter, proxy.gcp_kms_adapter and proxy.pkcs11_adapter against their diffs since 2026-10-14. PKCS#11: pkcs11_native.rs became pkcs11_native/{closer,ec_point,error,find_objects,identity,session,session_ref,sign,template}.rs. I compared every function old to new: sign_eddsa and get_ec_point have identical bodies with self.function_list and self.handle in place of the passed values (same length-query, MAX_SIGNATURE_LEN and MAX_EC_POINT_LEN refusals, same written-length check); find_objects keeps init, collect, finalize in the same order, and its paging loop (PAGE 16, found greater than PAGE refused, MAX_OBJECT_HANDLES refused, stop on a short page) is the same logic as three small functions; the remaining functions are unchanged lines. pkcs11_keysource/ has no diff, and the e2e test changed only its ServerOptions constructor argument. AWS KMS: aws_kms_keysource.rs changed only the HTTP call chain (ureq 3 through outbound_fetch: header, bounded_by(NETWORK_TIMEOUT), fetch_with; Failure::Status) and the Presentation argument to recover; read_kms_response keeps its 256 KiB cap and bounded error body, and the credential_refusal split into suspension.rs keeps the same retry predicate order (refused, not suspended, then invalidate), the same cool-off arithmetic and the same clear-on-success; the tests that changed moved a helper without changing an expectation. GCP KMS: gcp_kms_keysource.rs changed only the same call chain and read_body type. The advertised-key establishment, the Ed25519-only algorithm refusal, the destroyed-key-version refusal, the SPKI check, verify-before-return and construction-time endpoint refusal are unchanged lines in all three adapters. The endpoint is still reached through CredentialEgress, whose agent disables redirects (max_redirects(0)). All 18 tested symbols per unit still resolve by name. Dependencies THM-0108 and THM-0089 are REVIEWED. The claim holds. The three feature lanes and the mutation lane were not run. Evidence class as registered (V0, software-protection custody; no FIPS claim).",
+  "notes": "Agent re-read on 2026-12-31 after the Cargo manifests were removed on the owner's instruction of 2026-12-30. This record is NOT an owner signature: it attests the agent's reading only, and replaces the agent record of 2026-11-07, which stays in git history. Against that record exactly two components moved, both in proxy.pkcs11_adapter; proxy.aws_kms_adapter and proxy.gcp_kms_adapter are unchanged. source_inputs: mcp-re-proxy/tests/mock-pkcs11/Cargo.toml and Cargo.lock were deleted. Bazel builds the mock provider as //mcp-re-proxy:mock_pkcs11 from tests/mock-pkcs11/src/**/*.rs and never read either file; no file under src/ changed. test_sources: in tests/pkcs11_keysource_e2e_test.rs the constant PLACEHOLDER_TLS_PATH changed from the crate's Cargo.toml to a path that does not exist, with its doc comment. FileKeySource::tls_only stores the two path strings without opening them, and the response-signing tests never call a TLS accessor, so the path is not read. No test, assertion or selected symbol changed. //mcp-re-proxy:pkcs11_keysource_e2e_test ran 11 tests, 11 passed, after the change. The claim holds. The feature lanes and the mutation lane were not run. Evidence class as registered (V0, software-protection custody; no FIPS claim).",
   "review_components": {
     "encoding_version": 1,
     "premises": {
@@ -74,11 +74,11 @@
         "mutation_probes": "sha256:13a449a3db143a033c52fee36bedfbd82bcf56693d34ce962d71c1dcea17ba2c",
         "proof_dependencies": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "proved_symbols": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "source_inputs": "sha256:b9b56a004e4a9c959d8bce1784d5d27204873a82d8d782b204dd89def3d3b5eb",
+        "source_inputs": "sha256:43196c6aa007e96134dc2e59cdf8bd73c0db239e05cdd1f09d51a87ac6f6d696",
         "structural_probes": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "test_evidence_definition": "sha256:39aacf4f3c7ce9b44a8745e2040d8a287fa52103bbe47098b9b079085a088f68",
         "test_selection": "sha256:38ffde4a3514f0aa2400997ffaa4b6935f2fee67388faf5334b00bfdcd9fae53",
-        "test_sources": "sha256:ac661423787be64056908e01ce3a90daefe62df81a212fbcc9df6fb3f2999118",
+        "test_sources": "sha256:0473937bce91ec1f69711f6d20f9cbcfd953190523b37003b5301af90838c8ba",
         "trusted_assumptions": "sha256:2922414cfa3fb125e85cebcc0dfec5d8c5201a98ed7d534051f0cfcabcbd26ca",
         "unit_id": "sha256:e585dff70c96aba137c74c8de32fb627144542a08c42a30b090666c5960032e6"
       }
@@ -91,8 +91,8 @@
     },
     "theorem_review_requirement": "Owner security-specification review"
   },
-  "review_digest": "sha256:8b774c0a0f26c9524d25c4e49dfe5f0c00fb48ae6efe2b49bb280f45cb8cf489",
+  "review_digest": "sha256:8cacadcd1d8f8a562aeda36914ab45d1a00d643af20e9b295344d463a7219b08",
   "reviewed_fingerprint": "sha256:9a2a8e3cca72d6ca271690d2c810dbabaa822e78c5b5402a75a164e19ae43fed",
-  "reviewer": "agent:claude-sonnet-5-5 (session_01Mm7DPSxgQDWEXwRP8RY8Wj; not an owner signature)",
+  "reviewer": "agent:claude-fable-5-2 (session_01Mm7DPVTEh8hiq5X8pdjCaS; not an owner signature)",
   "subject": "THM-0116"
 }

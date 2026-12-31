@@ -182,10 +182,10 @@ against the unit whose proposition it establishes.
 
 ## ND-004 — build-system, toolchain and runner wiring
 
-**Covers:** `bazel_gazelle_gate.py`, `bazel_srcs_gate.py`, `test_target_gate.py`,
+**Covers:** `bazel_srcs_gate.py`, `test_target_gate.py`,
 `workspace_lints_gate.py`, `node_matrix_state.py`, `self_hosted_docker_gate.py`,
 `heavy_lane_disk_preflight.py`, `prepare_node_matrix.sh`, `prepare_python_matrix.sh`,
-`verification_runner_preflight.sh`, `crate_spec_parity_gate.py`
+`verification_runner_preflight.sh`, `crate_spec_gate.py`
 (added 2026-09-26: while the Cargo manifests describe the crates, it keeps MODULE.bazel's
 specs and the Bazel lock equal to them — its failure mode is a dependency change that lands
 in a manifest the build does not read), `test_inventory_gate.py` (added 2026-09-29: every
@@ -4093,7 +4093,7 @@ category is the same defect one level up.
 ## NP-199 — a test-only cargo feature is enabled by no normal or build dependency
 
 **Control:** `scripts/fixture_feature_gate.py`.
-**Carrier:** `mcp-re-demo/Cargo.toml`, and every workspace member manifest the gate reads.
+**Carrier:** `mcp-re-host/BUILD.bazel`, and every target row of the build graph the gate reads.
 **Statement.** *No normal or build dependency in this workspace enables a feature declared
 test-only; only a dev-dependency table may.*
 **If false.** Cargo unifies features across normal dependencies within one invocation, so a
@@ -4112,7 +4112,7 @@ frozen `created`/`expires`, by configuration alone, with every request still wel
 correctly signed.
 
 **Why `fixture_boundary.rs`'s three controls did not catch it.** They were not weak, they were
-scoped. All three read `mcp-re-host/Cargo.toml` through `include_str!` — the right instrument
+scoped. All three read the host crate's own manifest through `include_str!` — the right instrument
 for the two halves they own (the `#[cfg]` on each item, the feature not defaulted) and for the
 third way in they name (the **self** dev-dependency, which was correct throughout). The
 offending line is in a **sibling's** file, and `include_str!` cannot reach it — under Bazel the

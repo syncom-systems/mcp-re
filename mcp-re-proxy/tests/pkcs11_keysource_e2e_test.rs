@@ -154,9 +154,9 @@ impl MockToken {
 /// The TLS material is not exercised by the response-signing tests (the token custodies
 /// only the response-signing key), but `Pkcs11KeySource::open` takes an inner TLS source.
 /// This one holds NO exported TLS key — a key can only arrive as an admitted file — and
-/// points the public-material paths at this crate's own `Cargo.toml`, which is never
-/// parsed because the TLS accessors are not called.
-const PLACEHOLDER_TLS_PATH: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml");
+/// points the public-material paths at a file that does not exist, which is never
+/// opened because the TLS accessors are not called.
+const PLACEHOLDER_TLS_PATH: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/unread-tls-placeholder");
 
 fn placeholder_tls() -> FileKeySource {
     FileKeySource::tls_only(PLACEHOLDER_TLS_PATH, None, PLACEHOLDER_TLS_PATH)

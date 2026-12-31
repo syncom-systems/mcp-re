@@ -19,7 +19,7 @@ class Fixture:
         self.root = root
         self.crate = root / "mcp-re-proxy"
         (self.crate / "src").mkdir(parents=True)
-        (self.crate / "Cargo.toml").write_text('[package]\nname = "mcp-re-proxy"\n')
+        (self.crate / "src" / "lib.rs").write_text("")
         # The owner is a subtree, so the fixture lays it out the way the tree does: the
         # exemption is `src/managed_worker/mod.rs`, not a bare file name that would keep
         # passing after the module became a directory.
@@ -110,7 +110,6 @@ def _nested_crate(fx: Fixture) -> str | None:
     # A crate BELOW the top level is scanned. The SDK bindings live at sdk/<lang>,
     # and a depth-1 crate walk reports a clean tree having read none of them.
     (fx.nested / "src").mkdir(parents=True)
-    (fx.nested / "Cargo.toml").write_text('[package]\nname = "mcp-re-sdk-python"\n')
     (fx.nested / "src" / "lib.rs").write_text(NESTED_PRODUCTION_SPAWN)
     found = check(fx.root)
     if len(found) != 1 or not found[0].startswith("sdk/python/src/lib.rs:1"):
@@ -122,7 +121,6 @@ def _vendored_crate(fx: Fixture) -> str | None:
     # Vendored fixture crates under node_modules are not this repo's production code.
     vendored = fx.root / "sdk" / "typescript" / "node_modules" / "pkg"
     (vendored / "src").mkdir(parents=True)
-    (vendored / "Cargo.toml").write_text('[package]\nname = "vendored"\n')
     (vendored / "src" / "lib.rs").write_text(NESTED_PRODUCTION_SPAWN)
     (fx.nested / "src" / "lib.rs").write_text("fn go() {}\n")
     return "selftest FAIL: a vendored node_modules crate was scanned" if check(fx.root) else None

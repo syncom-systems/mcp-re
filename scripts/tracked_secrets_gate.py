@@ -3,8 +3,7 @@
 """Tracked-file secret / personal-identifier gate (CI gate).
 
 `scripts/test-gcp-cloud.sh.example` promised a guard "asserts none of the real
-identifiers ever land in a tracked file", and
-`scripts/bazel_gazelle_gate.py` allowlisted it as a permanent cargo-only guard.
+identifiers ever land in a tracked file".
 It did not exist: the crate it named (`mcp-re-walkthrough`) is not in the
 workspace and its test file is nowhere in the tree, so the control could never
 run and never fail. This is that guard, implemented.

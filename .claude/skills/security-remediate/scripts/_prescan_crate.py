@@ -8,7 +8,7 @@ from _prescan_classify import base_role
 def find_crate_root(path):
     d = os.path.dirname(os.path.abspath(path))
     while True:
-        if os.path.isfile(os.path.join(d, "Cargo.toml")):
+        if any(os.path.isfile(os.path.join(d, "src", root)) for root in ("lib.rs", "main.rs")):
             return d
         parent = os.path.dirname(d)
         if parent == d:
@@ -17,14 +17,8 @@ def find_crate_root(path):
 
 
 def _is_bin_crate(crate_root):
-    if os.path.isfile(os.path.join(crate_root, "src", "main.rs")) or \
-            os.path.isdir(os.path.join(crate_root, "src", "bin")):
-        return True
-    try:
-        with open(os.path.join(crate_root, "Cargo.toml"), encoding="utf-8") as fh:
-            return "[[bin]]" in fh.read()
-    except OSError:
-        return False
+    return os.path.isfile(os.path.join(crate_root, "src", "main.rs")) or \
+        os.path.isdir(os.path.join(crate_root, "src", "bin"))
 
 
 def crate_info(crate_root, cache):

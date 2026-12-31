@@ -827,8 +827,6 @@ _PROXY_LIB_DEPS = [
     # base64url-no-pad and stays that way. Here in LIB rather than EXT because the
     # MECHANISM compiles unconditionally: only the socket-opening transport is behind
     # `scitt_registration`, so a build without it still typechecks and tests the leaf.
-    # `base64` is a non-optional dependency in this crate's Cargo.toml, so the two
-    # agree.
     "@crates_mcp_re//:base64",
     "//mcp-re-policy:mcp_re_policy",
     # MCPRE-104 (#308): the pure HTTP-profile dispatcher the proxy replay-tier
@@ -1917,7 +1915,7 @@ nt_rust_test(
         ":mcp_re_proxy_ext",  # keep
         "//mcp-re-core:mcp_re_core",
         # #220 (ADR-048): the e2e mints a CA/leaf + rustls config to drive a real
-        # mTLS handshake against the PKCS#11 signer; these test deps match Cargo.toml.
+        # mTLS handshake against the PKCS#11 signer.
         "@crates_mcp_re//:rcgen",
         "@crates_mcp_re//:rustls",
         "@crates_mcp_re//:rustls-pki-types",

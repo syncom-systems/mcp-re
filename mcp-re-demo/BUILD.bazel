@@ -18,7 +18,7 @@ filegroup(
 # MCP-RE is HTTP-profile only — the stdio demo servers, bridge, the runnable client
 # binaries, and their e2e topology were removed; a stdio-only host uses an external
 # plain-MCP adapter (e.g. FastMCP). The library names no `mcp_re_host` item, so it does
-# NOT depend on that crate's test-fixtures flavor; the cargo manifest agrees.
+# NOT depend on that crate's test-fixtures flavor.
 nt_rust_library(
     name = "mcp_re_demo",
     srcs = [

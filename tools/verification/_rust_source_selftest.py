@@ -134,9 +134,9 @@ def _lexing_cases(report: _Report) -> None:
 def _walk_cases(report: _Report) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        (root / "Cargo.toml").write_text("")
+        (root / "BUILD.bazel").write_text("")
         (root / "testonly").mkdir()
-        (root / "testonly" / "Cargo.toml").write_text("")
+        (root / "testonly" / "BUILD.bazel").write_text("")
         for rel in ("testonly/tests/t.rs", "src/lib.rs", "src/a/b.rs", "src/tests/t.rs", "src/examples/mod.rs", "tests/it.rs", "benches/b.rs", "examples/e.rs", "build.rs", "target/x.rs", "vendor/v.rs"):
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             (root / rel).write_text("")
