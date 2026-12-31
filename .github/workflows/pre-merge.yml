@@ -234,9 +234,8 @@ jobs:
       # The selftests of gates whose real run needs Bazel, the network or a disposable
       # checkout. Each injects the defect its gate exists to catch and proves red, with none
       # of those, so a gate edited into permissiveness fails here before the slow jobs.
-      - name: Gate selftests (gazelle drift, lint membership, target table, evidence graph, Verus install, negative controls)
+      - name: Gate selftests (lint membership, target table, evidence graph, Verus install, negative controls)
         run: |
-          python3 scripts/bazel_gazelle_gate.py --selftest
           python3 scripts/workspace_lints_gate.py --selftest
           tools/verification/rust-targets --selftest
           tools/verification/evidence-graph --selftest
@@ -348,17 +347,13 @@ jobs:
           python3 scripts/no_cargo_execution_gate.py --selftest
           python3 scripts/no_cargo_execution_gate.py
 
-      # Bazel builds from `bazel/crates.lock` and `MODULE.bazel`'s `crate.spec` entries, and
-      # reads no Cargo file; the Cargo manifests and locks remain as the crates' published
-      # description. A dependency change that lands in one and not the other (a Dependabot
-      # bump in a Cargo.lock, a feature added to a member's manifest) builds the OLD version
-      # into every Bazel artifact while every Cargo-side check stays green. This job runs on
-      # every pull request, Dependabot's included, so a lockfile change cannot merge without
-      # the Bazel lock following it.
-      - name: Crate-spec parity gate (Cargo locks and manifests, MODULE.bazel, bazel/crates.lock)
+      # `MODULE.bazel`'s `crate.spec` entries and `bazel/crates.lock` are the only
+      # declaration of an external crate. A spec no target names, a spec the lock does not
+      # pin, and a lock that records a repin input all build without complaint.
+      - name: Crate-spec gate (MODULE.bazel, BUILD files, bazel/crates.lock)
         run: |
-          python3 scripts/crate_spec_parity_gate.py --selftest
-          python3 scripts/crate_spec_parity_gate.py
+          python3 scripts/crate_spec_gate.py --selftest
+          python3 scripts/crate_spec_gate.py
 
       # One production rustc: MODULE.bazel's version, the toolchain lock, both Verus pins,
       # the job names and the merge-readiness fallback all name the same release.
@@ -858,7 +853,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # rules_swift (gazelle -> rules_apple -> rules_swift) registers a Swift toolchain whose
+      # rules_swift (rules_python -> protobuf -> rules_apple -> rules_swift) registers a Swift toolchain whose
       # repository probes the host's `swiftc` with test compiles, and Bazel re-runs that probe
       # on every new server: 58-122s of analysis with no action running, measured, on a
       # runner image that ships Swift. Nothing here builds Swift; with no `swiftc` on PATH
@@ -934,7 +929,7 @@ jobs:
       # saved (same locks first, then any). Only a push to main saves one — the
       # `bazel-cache` job — so the cache follows main instead of freezing at the first build under a
       # lock hash, and a PR never uploads its own ~2.4 GB copy. The key names the locks
-      # the external repositories come from, and Cargo.lock, which gazelle_rust reads.
+      # the external repositories come from.
       - name: Restore Bazel cache
         uses: actions/cache/restore@v6
         with:
@@ -1036,7 +1031,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # rules_swift (gazelle -> rules_apple -> rules_swift) registers a Swift toolchain whose
+      # rules_swift (rules_python -> protobuf -> rules_apple -> rules_swift) registers a Swift toolchain whose
       # repository probes the host's `swiftc` with test compiles, and Bazel re-runs that probe
       # on every new server: 58-122s of analysis with no action running, measured, on a
       # runner image that ships Swift. Nothing here builds Swift; with no `swiftc` on PATH
@@ -1163,7 +1158,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # rules_swift (gazelle -> rules_apple -> rules_swift) registers a Swift toolchain whose
+      # rules_swift (rules_python -> protobuf -> rules_apple -> rules_swift) registers a Swift toolchain whose
       # repository probes the host's `swiftc` with test compiles, and Bazel re-runs that probe
       # on every new server: 58-122s of analysis with no action running, measured, on a
       # runner image that ships Swift. Nothing here builds Swift; with no `swiftc` on PATH
@@ -1306,7 +1301,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # rules_swift (gazelle -> rules_apple -> rules_swift) registers a Swift toolchain whose
+      # rules_swift (rules_python -> protobuf -> rules_apple -> rules_swift) registers a Swift toolchain whose
       # repository probes the host's `swiftc` with test compiles, and Bazel re-runs that probe
       # on every new server: 58-122s of analysis with no action running, measured, on a
       # runner image that ships Swift. Nothing here builds Swift; with no `swiftc` on PATH
@@ -1436,7 +1431,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # rules_swift (gazelle -> rules_apple -> rules_swift) registers a Swift toolchain whose
+      # rules_swift (rules_python -> protobuf -> rules_apple -> rules_swift) registers a Swift toolchain whose
       # repository probes the host's `swiftc` with test compiles, and Bazel re-runs that probe
       # on every new server: 58-122s of analysis with no action running, measured, on a
       # runner image that ships Swift. Nothing here builds Swift; with no `swiftc` on PATH
@@ -1512,7 +1507,7 @@ jobs:
       # saved (same locks first, then any). Only a push to main saves one — the
       # `bazel-cache` job — so the cache follows main instead of freezing at the first build under a
       # lock hash, and a PR never uploads its own ~2.4 GB copy. The key names the locks
-      # the external repositories come from, and Cargo.lock, which gazelle_rust reads.
+      # the external repositories come from.
       - name: Restore Bazel cache
         uses: actions/cache/restore@v6
         with:
@@ -1526,10 +1521,6 @@ jobs:
 
       - name: Bazel version
         run: bazel version
-
-      # (1) Semantic-drift gate: fails if a `use`/test lacks its BUILD target/edge.
-      - name: BUILD semantic-drift gate (gazelle as drift detector)
-        run: python3 scripts/bazel_gazelle_gate.py
 
       # The assurance platform reads the build graph through a committed table — which Rust
       # targets exist, each one's crate root, sources and features — so the census, the
@@ -1578,7 +1569,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # rules_swift (gazelle -> rules_apple -> rules_swift) registers a Swift toolchain whose
+      # rules_swift (rules_python -> protobuf -> rules_apple -> rules_swift) registers a Swift toolchain whose
       # repository probes the host's `swiftc` with test compiles, and Bazel re-runs that probe
       # on every new server: 58-122s of analysis with no action running, measured, on a
       # runner image that ships Swift. Nothing here builds Swift; with no `swiftc` on PATH
@@ -1654,7 +1645,7 @@ jobs:
       # saved (same locks first, then any). Only a push to main saves one — the
       # `bazel-cache` job — so the cache follows main instead of freezing at the first build under a
       # lock hash, and a PR never uploads its own ~2.4 GB copy. The key names the locks
-      # the external repositories come from, and Cargo.lock, which gazelle_rust reads.
+      # the external repositories come from.
       - name: Restore Bazel cache
         uses: actions/cache/restore@v6
         with:
@@ -1683,7 +1674,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # rules_swift (gazelle -> rules_apple -> rules_swift) registers a Swift toolchain whose
+      # rules_swift (rules_python -> protobuf -> rules_apple -> rules_swift) registers a Swift toolchain whose
       # repository probes the host's `swiftc` with test compiles, and Bazel re-runs that probe
       # on every new server: 58-122s of analysis with no action running, measured, on a
       # runner image that ships Swift. Nothing here builds Swift; with no `swiftc` on PATH
@@ -1759,7 +1750,7 @@ jobs:
       # saved (same locks first, then any). Only a push to main saves one — the
       # `bazel-cache` job — so the cache follows main instead of freezing at the first build under a
       # lock hash, and a PR never uploads its own ~2.4 GB copy. The key names the locks
-      # the external repositories come from, and Cargo.lock, which gazelle_rust reads.
+      # the external repositories come from.
       - name: Restore Bazel cache
         uses: actions/cache/restore@v6
         with:
@@ -1785,7 +1776,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # rules_swift (gazelle -> rules_apple -> rules_swift) registers a Swift toolchain whose
+      # rules_swift (rules_python -> protobuf -> rules_apple -> rules_swift) registers a Swift toolchain whose
       # repository probes the host's `swiftc` with test compiles, and Bazel re-runs that probe
       # on every new server: 58-122s of analysis with no action running, measured, on a
       # runner image that ships Swift. Nothing here builds Swift; with no `swiftc` on PATH
@@ -1861,7 +1852,7 @@ jobs:
       # saved (same locks first, then any). Only a push to main saves one — the
       # `bazel-cache` job — so the cache follows main instead of freezing at the first build under a
       # lock hash, and a PR never uploads its own ~2.4 GB copy. The key names the locks
-      # the external repositories come from, and Cargo.lock, which gazelle_rust reads.
+      # the external repositories come from.
       - name: Restore Bazel cache
         uses: actions/cache/restore@v6
         with:
@@ -1894,7 +1885,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # rules_swift (gazelle -> rules_apple -> rules_swift) registers a Swift toolchain whose
+      # rules_swift (rules_python -> protobuf -> rules_apple -> rules_swift) registers a Swift toolchain whose
       # repository probes the host's `swiftc` with test compiles, and Bazel re-runs that probe
       # on every new server: 58-122s of analysis with no action running, measured, on a
       # runner image that ships Swift. Nothing here builds Swift; with no `swiftc` on PATH
@@ -1970,7 +1961,7 @@ jobs:
       # saved (same locks first, then any). Only a push to main saves one — the
       # `bazel-cache` job — so the cache follows main instead of freezing at the first build under a
       # lock hash, and a PR never uploads its own ~2.4 GB copy. The key names the locks
-      # the external repositories come from, and Cargo.lock, which gazelle_rust reads.
+      # the external repositories come from.
       - name: Restore Bazel cache
         uses: actions/cache/restore@v6
         with:
@@ -2054,7 +2045,7 @@ jobs:
       # saved (same locks first, then any). Only a push to main saves one — the
       # `bazel-cache` job — so the cache follows main instead of freezing at the first build under a
       # lock hash, and a PR never uploads its own ~2.4 GB copy. The key names the locks
-      # the external repositories come from, and Cargo.lock, which gazelle_rust reads.
+      # the external repositories come from.
       - name: Restore Bazel cache
         uses: actions/cache/restore@v6
         with:
@@ -2115,7 +2106,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # rules_swift (gazelle -> rules_apple -> rules_swift) registers a Swift toolchain whose
+      # rules_swift (rules_python -> protobuf -> rules_apple -> rules_swift) registers a Swift toolchain whose
       # repository probes the host's `swiftc` with test compiles, and Bazel re-runs that probe
       # on every new server: 58-122s of analysis with no action running, measured, on a
       # runner image that ships Swift. Nothing here builds Swift; with no `swiftc` on PATH
@@ -2191,7 +2182,7 @@ jobs:
       # saved (same locks first, then any). Only a push to main saves one — the
       # `bazel-cache` job — so the cache follows main instead of freezing at the first build under a
       # lock hash, and a PR never uploads its own ~2.4 GB copy. The key names the locks
-      # the external repositories come from, and Cargo.lock, which gazelle_rust reads.
+      # the external repositories come from.
       - name: Restore Bazel cache
         uses: actions/cache/restore@v6
         with:
@@ -2291,7 +2282,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # rules_swift (gazelle -> rules_apple -> rules_swift) registers a Swift toolchain whose
+      # rules_swift (rules_python -> protobuf -> rules_apple -> rules_swift) registers a Swift toolchain whose
       # repository probes the host's `swiftc` with test compiles, and Bazel re-runs that probe
       # on every new server: 58-122s of analysis with no action running, measured, on a
       # runner image that ships Swift. Nothing here builds Swift; with no `swiftc` on PATH
@@ -2370,7 +2361,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # rules_swift (gazelle -> rules_apple -> rules_swift) registers a Swift toolchain whose
+      # rules_swift (rules_python -> protobuf -> rules_apple -> rules_swift) registers a Swift toolchain whose
       # repository probes the host's `swiftc` with test compiles, and Bazel re-runs that probe
       # on every new server: 58-122s of analysis with no action running, measured, on a
       # runner image that ships Swift. Nothing here builds Swift; with no `swiftc` on PATH

@@ -77,21 +77,21 @@ REGISTRY_VARIANT = "Ed25519"
 P256_TOKENS = ("ecdsa-p256-sha256", "ES256", "es256")
 
 P256_USE = re.compile(r"\bp256\s*::|\buse\s+p256\b")
-P256_DEP = re.compile(r"^\s*p256\s*(=|\.)", re.MULTILINE)
+P256_DEP = re.compile(r'@crates_mcp_re//:p256"')
 
 
 def crate_dirs(root: Path) -> list[Path]:
-    return sorted(p.parent for p in root.glob("*/Cargo.toml"))
+    return sorted(p.parent for p in root.glob("*/BUILD.bazel") if (p.parent / "src").is_dir())
 
 
 def _crate_problems(crate: Path) -> list[str]:
-    """What this crate's manifest and sources do with p256 that the containment forbids."""
+    """What this crate's BUILD file and sources do with p256 that the containment forbids."""
     name = crate.name
-    declares = bool(P256_DEP.search((crate / "Cargo.toml").read_text(encoding="utf-8")))
+    declares = bool(P256_DEP.search((crate / "BUILD.bazel").read_text(encoding="utf-8")))
     problems: list[str] = []
     if declares and name != ALLOWED_CRATE:
         problems.append(
-            f"{name}/Cargo.toml declares a p256 dependency; only {ALLOWED_CRATE} may. "
+            f"{name}/BUILD.bazel names the p256 crate; only {ALLOWED_CRATE} may. "
             "ES256 is verified for RECEIPTS, not adopted as a signing algorithm."
         )
     if name == SIGNING_CORE and declares:
@@ -238,12 +238,12 @@ def _write_tree(
     root: Path, policy: str | None, *, serve: str | None = None, core_dependency: bool = False
 ) -> None:
     """A scratch workspace: the permitted p256 user, plus whatever the case adds."""
-    manifest = f'[package]\nname = "{{}}"\n'
-    with_p256 = manifest + '\n[dependencies]\np256 = "0.13"\n'
+    build = 'nt_rust_library(name = "{}")\n'
+    with_p256 = build + 'deps = ["@crates_mcp_re//:p256"]\n'
     for name in (ALLOWED_CRATE, SIGNING_CORE, "mcp-re-proxy"):
         (root / name / "src").mkdir(parents=True)
         declares = name == ALLOWED_CRATE or (name == SIGNING_CORE and core_dependency)
-        (root / name / "Cargo.toml").write_text((with_p256 if declares else manifest).format(name))
+        (root / name / "BUILD.bazel").write_text((with_p256 if declares else build).format(name))
     verifier = root / ALLOWED_CRATE / "src" / "scitt" / "cose_key" / "verify.rs"
     verifier.parent.mkdir(parents=True)
     verifier.write_text("use p256::ecdsa;\n")

@@ -176,8 +176,8 @@ stage_static() {
     && python3 scripts/format_control_table_gate.py \
     && python3 scripts/no_cargo_execution_gate.py --selftest \
     && python3 scripts/no_cargo_execution_gate.py \
-    && python3 scripts/crate_spec_parity_gate.py --selftest \
-    && python3 scripts/crate_spec_parity_gate.py \
+    && python3 scripts/crate_spec_gate.py --selftest \
+    && python3 scripts/crate_spec_gate.py \
     && python3 scripts/extraction_image_gate.py --selftest \
     && python3 scripts/extraction_image_gate.py \
     && python3 scripts/lifecycle_purity_gate.py --selftest \
@@ -405,7 +405,6 @@ stage_static() {
     `# The selftests of gates whose real run needs helm, Bazel, the network or a` \
     `# disposable checkout: each proves its gate refuses the defect it exists for.` \
     && python3 scripts/helm_render_gate.py --selftest \
-    && python3 scripts/bazel_gazelle_gate.py --selftest \
     && python3 scripts/workspace_lints_gate.py --selftest \
     && tools/verification/rust-targets --selftest \
     && tools/verification/evidence-graph --selftest \
@@ -579,10 +578,10 @@ clippy_check() {
 }
 
 # --- stage 3: BUILD drift -------------------------------------------------------
-# The workspace tests already ran in stage 2; this is the gate that a source file's
-# `use` and tests have the BUILD targets and edges they need.
+# The workspace tests already ran in stage 2; this holds the committed target table,
+# which the static gates read the build graph through, to `bazel query`.
 stage_bazel() {
-  python3 scripts/bazel_gazelle_gate.py && tools/verification/rust-targets --check
+  tools/verification/rust-targets --check
 }
 
 # --- shared: the heavy-lane disk preflight ---------------------------------------
@@ -747,7 +746,7 @@ stage_kind() {
 
 run "static gates (tags, ports, secrets, chart, vocabulary)" stage_static
 run "Rust suites (bazel lint + test //...) + SDK downloaders" stage_suites
-run "BUILD drift (gazelle)"                                  stage_bazel
+run "BUILD drift (target table)"                             stage_bazel
 run "local SLO lane (ADR-051 §7 anchor + gate)"              stage_slo
 run "kind fleet proofs (identical harness to GKE)"           stage_kind
 

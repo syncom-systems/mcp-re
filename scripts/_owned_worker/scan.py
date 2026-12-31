@@ -11,7 +11,7 @@ from _rust_source import SKIP_DIRS, production_view
 
 
 def _is_crate(directory: Path) -> bool:
-    return (directory / "Cargo.toml").is_file() and (directory / "src").is_dir()
+    return any((directory / "src" / root).is_file() for root in ("lib.rs", "main.rs"))
 
 
 def _is_descendable(child: Path) -> bool:

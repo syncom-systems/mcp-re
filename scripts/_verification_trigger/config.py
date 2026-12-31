@@ -25,7 +25,6 @@ CONTROL_PATHS = (
     "MODULE.bazel",
     "MODULE.bazel.lock",
     "bazel/crates.lock",
-    "Cargo.lock",
     _registries.relative("toolchains"),
     _registries.relative("verification"),
     "tools/verification/verify",

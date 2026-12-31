@@ -21,7 +21,7 @@ cost, so the cheapest thing that can be wrong fails first.
 |---|---|---|
 | 1 | Structural gates: image tags == `VERSION`, port registry, tracked secrets, Helm fail-closed guards, JCS vocabulary, SLO-harness invocation, SLO-gate self-test, no Cargo execution, the workspace-lints membership gate, rustfmt over every Rust target | seconds |
 | 2 | The lint lane (`bazel build --config=lint //...`, clippy under the workspace policy) and its ratchet, then `bazel test //...` — every flavor, feature-gated backends included — the local demo, and both SDK downloader suites (the Bazel-built wheel and npm package, each with its coverage bar and the parity-oracle regeneration), and the repository verdict | minutes |
-| 3 | The Gazelle drift gate and the Rust target table's freshness | minutes |
+| 3 | The Rust target table's freshness | minutes |
 | 4 | The ADR-MCPRE-051 §7 local SLO lane (`scripts/local_slo_lane.sh`) | ~5 min |
 | 5 | The eight fleet proofs on a local kind cluster — the provider-neutral proof core the cloud drivers run, same chart and images (opt-in); then the SLO Job-spec rehearsal | ~15 min |
 

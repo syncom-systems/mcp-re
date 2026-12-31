@@ -22,8 +22,8 @@ def _dirs_between(root: Path, path: Path) -> list[Path]:
 
 def _crate_target_dir(directory: Path) -> bool:
     """`directory` is a crate's `tests/`, `benches/` or `examples/`: it sits beside the
-    crate's `Cargo.toml`. A tests-only crate has no `src/`, so `src/` is not the marker."""
-    return directory.name in NON_PRODUCTION_DIRS and (directory.parent / "Cargo.toml").is_file()
+    crate's `BUILD.bazel`. A tests-only crate has no `src/`, so `src/` is not the marker."""
+    return directory.name in NON_PRODUCTION_DIRS and (directory.parent / "BUILD.bazel").is_file()
 
 
 def _production(root: Path, p: Path) -> bool:

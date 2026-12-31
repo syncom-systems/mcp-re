@@ -1,10 +1,10 @@
 # MCP-RE — nested Bazel module (clean-room build-graph firewall)
 #
-# This MODULE.bazel makes the MCP-RE Cargo workspace at components/mcp-re
+# This MODULE.bazel makes the MCP-RE workspace at components/mcp-re
 # buildable via Bazel with ZERO submodules and no parent monorepo. It
 # enforces the ADR-MCPS-001 clean-room firewall at the build-graph level:
 # the module sees only its own crates + the crates.io deps pinned in its
-# own committed Cargo.lock, and nothing from the surrounding repo.
+# own committed bazel/crates.lock, and nothing from the surrounding repo.
 #
 # It can be used in two ways:
 #
@@ -157,33 +157,24 @@ zig_toolchains = use_extension(
 use_repo(zig_toolchains, "zig_sdk")
 
 ########################################
-# External crates — declared here, resolved by Bazel from no Cargo manifest
+# External crates — declared here, pinned in bazel/crates.lock
 ########################################
 #
 # Every external crate the build graph uses is named below, with its version
 # requirement and features, and resolved into the `@crates_mcp_re` hub against
-# `bazel/crates.lock`. Bazel reads no Cargo.toml and no Cargo.lock. The hub used to
-# be spliced from the Cargo workspace (`crate.from_cargo`), which made Cargo's
-# manifests the source of truth for the Bazel build; this is the first step of
-# making Bazel the only build system. The Cargo lanes still read the manifests
-# until they are moved over, and so does gazelle_rust (the BUILD drift detector,
-# `gazelle:rust_mode generate_from_cargo` in //:BUILD.bazel) — a later step.
+# `bazel/crates.lock`. These specs and that lock are the only declaration of an
+# external crate in the repository.
 #
-# Features are the union of what every workspace member requests, because one hub
-# holds one feature set per crate — the unification Cargo performed.
-# `default_features = False` means no member uses that crate's defaults.
-#
-# While the Cargo manifests exist, `scripts/crate_spec_parity_gate.py` fails when a
-# spec here and the Cargo workspace disagree on a version or a feature, or when
-# `bazel/crates.lock` and `Cargo.lock` pin a crate differently.
+# One hub holds one feature set per crate, so a spec's features are the union of what
+# every target that names the crate needs. `default_features = False` means no target
+# uses that crate's defaults.
 #
 # To change a crate: edit its spec, then re-resolve the lock with
 #     CARGO_BAZEL_REPIN=1 bazel mod show_extension @rules_rust//crate_universe:extension.bzl%crate
 # then run ONE plain `bazel mod show_extension` (no variable) so MODULE.bazel.lock records the
 # repin inputs unset: a lock that records `CARGO_BAZEL_REPIN 1` is rewritten by the next plain
-# build, and `scripts/crate_spec_parity_gate.py` refuses it.
-# A spec change takes effect without that (the lock only pins versions), but the
-# lock must be re-resolved to record what the change pulled in.
+# build, and `scripts/crate_spec_gate.py` refuses it. The same gate refuses a spec no
+# BUILD file names and a spec the lock does not pin.
 # The hub MUST stay named `crates_mcp_re`: every BUILD file refers to it.
 
 crate = use_extension("@rules_rust//crate_universe:extension.bzl", "crate")
@@ -484,20 +475,3 @@ use_repo(
     "distroless_cc_base_linux_amd64",
 )
 
-########################################
-# Gazelle + gazelle_rust — first-party BUILD generation (ADR-MCPS-048 / MCPS-68)
-########################################
-#
-# gazelle_rust parses each crate's `use` graph and generates/updates the
-# first-party `rust_*` targets and their first-party `deps` edges. Combined with
-# the `# gazelle:map_kind` directives in the root BUILD.bazel, generated targets
-# use the house `nt_rust_*` macros; third-party edges resolve to the existing
-# `@crates_mcp_re//:...` hub (see `# gazelle:rust_crates_prefix`). This makes the
-# hand-maintained first-party deps surface — the entire #220 drift class —
-# generated instead of hand-written. A CI staleness gate (MCPS-70) makes it stick.
-#
-# These are dev/tooling-only bazel_deps (host-side gazelle binary); they do not
-# enter the runtime graph of any mcp-re crate or the published artifacts.
-
-bazel_dep(name = "gazelle", version = "0.51.3", dev_dependency = True)
-bazel_dep(name = "gazelle_rust", version = "0.1.0", dev_dependency = True)

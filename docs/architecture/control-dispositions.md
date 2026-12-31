@@ -182,10 +182,10 @@ against the unit whose proposition it establishes.
 
 ## ND-004 — build-system, toolchain and runner wiring
 
-**Covers:** `bazel_gazelle_gate.py`, `bazel_srcs_gate.py`, `test_target_gate.py`,
+**Covers:** `bazel_srcs_gate.py`, `test_target_gate.py`,
 `workspace_lints_gate.py`, `node_matrix_state.py`, `self_hosted_docker_gate.py`,
 `heavy_lane_disk_preflight.py`, `prepare_node_matrix.sh`, `prepare_python_matrix.sh`,
-`verification_runner_preflight.sh`, `crate_spec_parity_gate.py`
+`verification_runner_preflight.sh`, `crate_spec_gate.py`
 (added 2026-09-26: while the Cargo manifests describe the crates, it keeps MODULE.bazel's
 specs and the Bazel lock equal to them — its failure mode is a dependency change that lands
 in a manifest the build does not read), `test_inventory_gate.py` (added 2026-09-29: every

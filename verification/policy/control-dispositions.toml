@@ -921,14 +921,6 @@ recorded = "2026-10-13"
 # --- ND-004 ---
 
 [[disposition]]
-id = "CD-0026"
-project = ""
-control = "gate#scripts/bazel_gazelle_gate.py"
-decision = "not-evidence"
-reason_family = "ND-004"
-recorded = "2026-09-19"
-
-[[disposition]]
 id = "CD-0027"
 project = ""
 control = "gate#scripts/bazel_srcs_gate.py"
@@ -11813,7 +11805,7 @@ recorded = "2026-09-21"
 [[disposition]]
 id = "CD-20005"
 project = ""
-control = "gate#scripts/crate_spec_parity_gate.py"
+control = "gate#scripts/crate_spec_gate.py"
 decision = "not-evidence"
 reason_family = "ND-004"
 recorded = "2026-09-26"
