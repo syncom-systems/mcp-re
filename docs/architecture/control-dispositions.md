@@ -4093,7 +4093,7 @@ category is the same defect one level up.
 ## NP-199 — a test-only cargo feature is enabled by no normal or build dependency
 
 **Control:** `scripts/fixture_feature_gate.py`.
-**Carrier:** `mcp-re-demo/Cargo.toml`, and every workspace member manifest the gate reads.
+**Carrier:** `mcp-re-host/BUILD.bazel`, and every target row of the build graph the gate reads.
 **Statement.** *No normal or build dependency in this workspace enables a feature declared
 test-only; only a dev-dependency table may.*
 **If false.** Cargo unifies features across normal dependencies within one invocation, so a

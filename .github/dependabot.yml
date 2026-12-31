@@ -5,103 +5,21 @@
 # gone bad — nothing was opening the pull request that fixes it, so every bump was
 # a manual errand. This closes that loop.
 #
-# Dependabot proposes; the gates decide. Bazel builds from `bazel/crates.lock`, so a
-# bump that lands only in a Cargo.lock fails `scripts/crate_spec_parity_gate.py` until
-# the Bazel lock is re-pinned with it; the re-pinned graph then meets
-# `.github/workflows/mcp-re-supply-chain.yml` (//config/supply-chain.toml), which fails
-# a crate with a disallowed license, a RustSec advisory, or a yanked version.
+# Dependabot proposes; the gates decide.
 #
-# Updates are GROUPED per ecosystem: ~250 resolved crates across four lockfiles
-# would otherwise generate a PR per crate per week, and a review queue nobody
-# reads is the same as no review at all. Security updates stay ungrouped and
-# immediate — that is Dependabot's default and is deliberately not overridden.
+# Rust crates are NOT here. They are declared in MODULE.bazel's `crate.spec` entries and
+# pinned in `bazel/crates.lock`, which Dependabot does not read. That graph is checked every
+# day by `.github/workflows/mcp-re-supply-chain.yml` (//config/supply-chain.toml), which
+# fails a crate with a RustSec advisory, a yanked version or a disallowed license; a crate
+# is moved by editing its spec and re-pinning (MODULE.bazel says how, and which crates
+# move together or are held).
+#
+# Updates are GROUPED per ecosystem so the review queue stays readable. Security updates
+# stay ungrouped and immediate — that is Dependabot's default and is deliberately not
+# overridden.
 version: 2
 
 updates:
-  # All four Cargo lockfiles. A crate is only watched if the manifest that
-  # reaches it is listed, and these are separate crate universes: the root
-  # workspace (shipped proxy), the two SDK trees (pyo3 / napi), and the test-only
-  # mock PKCS#11 provider that the proxy's PKCS#11 suite links.
-  - package-ecosystem: "cargo"
-    directories:
-      - "/"
-      - "/sdk/python"
-      - "/sdk/typescript"
-      - "/mcp-re-proxy/tests/mock-pkcs11"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    groups:
-      cargo-minor-patch:
-        # Majors stay out of the group: in this tree a major is a semantic
-        # change (rustls, redis, pyo3 all move APIs), and it deserves its own PR
-        # and its own test run rather than riding along in a bulk bump.
-        update-types: ["minor", "patch"]
-    # READ BEFORE MERGING A MAJOR ON A `[workspace.dependencies]` PIN.
-    #
-    # The four directories above are separate crate universes, but they share ONE
-    # manifest: //Cargo.toml. So a major on a pin declared there produces one PR
-    # PER DIRECTORY, and every one of them edits that same shared file while
-    # regenerating only its own lockfile.
-    #
-    # Merging them individually is therefore never correct: the first merge moves
-    # the shared pin, and the remaining lockfiles are left resolving a version
-    # their manifest no longer asks for. thiserror 1.0 -> 2.0 arrived exactly this
-    # way as #484 / #485 / #486, and sha2 0.11 (#457) is what the same shape costs
-    # when the crate is a hash implementation rather than a derive macro.
-    #
-    # Sweep them: make the manifest change once, regenerate every affected lockfile
-    # in the same commit, verify, and close the individual PRs as superseded.
-    ignore:
-      # The RustCrypto stack moves as ONE generation or not at all. The tree is on
-      # `digest 0.11` (sha2 0.11 / ed25519-dalek 3 / hmac 0.13 / curve25519-dalek 5
-      # / signature 3), and a lone bump of any single member does not advance it —
-      # it forks it, leaving the signing binary with two independent SHA-256
-      # implementations. That is precisely how sha2 0.11 first landed (PR #457,
-      # unattended) and forked all four lockfiles with nothing going red.
-      #
-      # //config/supply-chain.toml denies the duplicate outright, so such a PR could only ever
-      # be a red one; these entries stop it being opened at all. Bump this set by
-      # hand, together, in a single change.
-      - dependency-name: "sha2"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "digest"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "hmac"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "ed25519-dalek"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "curve25519-dalek"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      # `asn1-rs` must track whatever `x509-parser` resolves — the BitString built
-      # in mcp-re-proxy/src/ocsp.rs is passed straight into x509-parser's
-      # `verify_signature`, so a version split there is a hard COMPILE error, not a
-      # duplicate warning. The x509-parser 0.18 bump (PR #455) left asn1-rs at 0.6
-      # and broke the `online_ocsp` build on main; only the feature-gated CI lane
-      # sees it. Bump the two together, by hand.
-      - dependency-name: "asn1-rs"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "x509-parser"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      # `der`, `spki` and `x509-cert` are PINNED BY x509-ocsp 0.2.1 — the newest
-      # release — which requires der 0.7.8 / spki 0.7.2 / x509-cert 0.2.4. ocsp.rs
-      # passes values of all three straight into x509_ocsp's OcspRequestBuilder,
-      # CertId and BasicOcspResponse, so a split is a hard COMPILE error. There is
-      # no version of x509-ocsp on der 0.8, so these cannot move while OCSP exists.
-      # Both were merged unattended (PRs #471, #472) and had to be reverted.
-      - dependency-name: "der"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "spki"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "x509-cert"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      # rustls is held at 0.23.47. 0.23.48 deprecates `crypto::ring::default_provider`, which
-      # every TLS configuration here names explicitly, and reorders the default key-exchange
-      # groups; the lint lane's `-D warnings` refuses the deprecation. Moving past it is a
-      # change of crypto provider, decided as its own piece of work and not by a lock bump.
-      - dependency-name: "rustls"
-        versions: [">=0.23.48"]
-
   # sdk/typescript ships an npm package; demo/video/mcps-intro is the render-only
   # demo where the postcss advisory landed.
   - package-ecosystem: "npm"

@@ -15,7 +15,7 @@ HUB = "crates_mcp_re"
 #: The synthetic package crate_universe writes into the lock to hold the specs.
 SPLICE_ROOT = "direct-cargo-bazel-deps"
 FIX = ("edit the crate.spec in MODULE.bazel, then re-pin:\n"
-       "    CARGO_BAZEL_REPIN=1 bazel mod show_extension "
+       "    CARGO_BAZEL_REPIN=workspace bazel mod show_extension "
        "@rules_rust//crate_universe:extension.bzl%crate\n"
        "then run one plain `bazel mod show_extension` so MODULE.bazel.lock records the repin "
        "inputs unset")

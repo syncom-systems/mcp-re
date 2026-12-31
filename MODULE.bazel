@@ -170,11 +170,28 @@ use_repo(zig_toolchains, "zig_sdk")
 # uses that crate's defaults.
 #
 # To change a crate: edit its spec, then re-resolve the lock with
-#     CARGO_BAZEL_REPIN=1 bazel mod show_extension @rules_rust//crate_universe:extension.bzl%crate
-# then run ONE plain `bazel mod show_extension` (no variable) so MODULE.bazel.lock records the
-# repin inputs unset: a lock that records `CARGO_BAZEL_REPIN 1` is rewritten by the next plain
+#     CARGO_BAZEL_REPIN=workspace bazel mod show_extension @rules_rust//crate_universe:extension.bzl%crate
+# which moves only what the edited specs require. `CARGO_BAZEL_REPIN=<crate>` takes the
+# newest version one crate's spec admits, and `CARGO_BAZEL_REPIN=1` does that for every
+# crate at once. Then run ONE plain `bazel mod show_extension` (no variable) so MODULE.bazel.lock records the
+# repin inputs unset: a lock that records a `CARGO_BAZEL_REPIN` value is rewritten by the next plain
 # build, and `scripts/crate_spec_gate.py` refuses it. The same gate refuses a spec no
 # BUILD file names and a spec the lock does not pin.
+#
+# Crates that move together, or are held. A re-pin that moves one of these alone does not
+# advance it:
+#   * sha2, digest, hmac, ed25519-dalek, curve25519-dalek — the RustCrypto stack moves as
+#     ONE generation (the tree is on digest 0.11). A lone bump leaves the signing binary
+#     with two SHA-256 implementations, which //config/supply-chain.toml denies.
+#   * asn1-rs with x509-parser — mcp-re-proxy/src/ocsp.rs passes an asn1-rs BitString into
+#     x509-parser's `verify_signature`; a version split is a compile error that only the
+#     `online_ocsp` lane sees.
+#   * der, spki, x509-cert — pinned by x509-ocsp 0.2.1 (der 0.7 / spki 0.7 / x509-cert 0.2),
+#     the newest release; ocsp.rs passes all three into its builders. They cannot move
+#     while that is the newest x509-ocsp.
+#   * rustls — held at 0.23.47 by an exact requirement in its spec. 0.23.48 deprecates `crypto::ring::default_provider`, which
+#     every TLS configuration here names, and the lint lane refuses the deprecation. Moving
+#     past it is a change of crypto provider.
 # The hub MUST stay named `crates_mcp_re`: every BUILD file refers to it.
 
 crate = use_extension("@rules_rust//crate_universe:extension.bzl", "crate")
@@ -279,7 +296,7 @@ crate.spec(
 )
 crate.spec(
     package = "rustls",
-    version = "0.23",
+    version = "=0.23.47",
     features = ["ring", "std", "tls12"],
     default_features = False,
     repositories = ["crates_mcp_re"],

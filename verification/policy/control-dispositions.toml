@@ -12853,7 +12853,7 @@ record = "docs/architecture/control-dispositions.md#np-198"
 [[proposition]]
 id = "NP-199"
 title = "A test-only cargo feature is enabled by no normal or build dependency"
-carrier = "mcp-re-demo/Cargo.toml"
+carrier = "mcp-re-host/BUILD.bazel"
 likely_owner = "host.request_freshness_inputs"
 consequence = "high"
 root_relationship = "a premise of THM-0114: the deterministic freshness fixtures cannot reach a production build, which is false while a sibling member unifies the feature on"
